@@ -2,9 +2,10 @@
 
 Browser FPS for PC and Meta Quest (WebXR). Play: open index.html from a hosted link.
 
-Current version: **v1.9.0**
+Current version: **v1.9.1**
 
 ## Changelog
+- **v1.9.1**: Undid the v1.9.0 store fixtures / restrooms (back to the v1.8.0 mall and furniture), kept the team-only minimap. Fixed the sprint glitch: when stamina ran out, sprint flickered on and off every frame (FOV and gun jumping); now you get winded until stamina recovers, and sprint eases in and out.
 - **v1.9.0**: Minimap shows only your own team. Stores have their own fixtures: clothing stores get round racks, mannequin stages, wall shelving and fitting rooms; Sears gets stocked aisles, fridges and washers; JCPenney Home gets sofas, beds and dining sets. Checkout counters with registers by every store entrance, men's and women's restrooms (stalls, toilets, sinks, mirrors, urinals), a food court with tables and chairs, trees in planters, benches with bins, directory signs, vending machines and kiosks. Shop-front walls now line up exactly with what you see.
 - **v1.8.0**: New map traced from the Greenwood Park Mall directory (Macy's = Red base, JCPenney = Blue base; Sears, Von Maur and JCPenney Home open). Furniture: shelving rows and checkout counters in the stores, benches, planters and kiosks in the halls.
 - **v1.7.0**: Outlet Mall twice as big, random props removed, walls drawn just in front of their collision so you can't see through them, fixed players/bots/VR popping up onto walls and the roof (the "blank space" bug), sight-ray culling.
