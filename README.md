@@ -2,9 +2,10 @@
 
 Browser FPS for PC and Meta Quest (WebXR). Play: open index.html from a hosted link.
 
-Current version: **v1.6.0**
+Current version: **v1.7.0**
 
 ## Changelog
+- **v1.7.0**: Outlet Mall twice as big, random props removed, walls drawn just in front of their collision so you can't see through them, fixed players/bots/VR popping up onto walls and the roof (the "blank space" bug), sight-ray culling.
 - **v1.6.0**: New map traced from an outlet-mall directory (diagonal wings, Marshalls = Red base, Target = Blue base). Visibility culling: the map is split into 8 m tiles and tiles that are off-screen, too far away or hidden behind walls are not drawn.
 - **v1.5.0**: New map: Atrium Mall. Two floors of shops around a big open atrium, four escalator stairs, glass railings, round centre stage and trees. Red base in the west end store, Blue in the east. Still untextured white.
 - **v1.4.0**: Mall back to the untextured white Time Shooter look, halls widened (main concourse 10 m), shop doors placed automatically, aim-down-sight fixed on the KR-9, AR-4, Hammer LMG and Havoc RPG.
