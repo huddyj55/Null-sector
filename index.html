@@ -155,7 +155,7 @@ button.lnk{font:inherit;font-weight:700;padding:0;min-height:0;opacity:1;text-de
 <div class="ov" id="menu">
   <h1 class="ttl">Null Sector</h1>
   <div id="ver" style="font:700 15px 'Chakra Petch',sans-serif;letter-spacing:.08em;color:rgba(29,34,40,.6);margin:-2px 0 4px"></div>
-  <div class="sub">Old Mall · Red vs Blue</div>
+  <div class="sub">Northpark Mall · Red vs Blue</div>
   <div class="keys" id="keys" hidden>
     <kbd>WASD</kbd><span>Move. Shift sprints, C crouches, C while sprinting slides</span>
     <kbd>Mouse</kbd><span>Left fires, right aims down sights</span>
@@ -216,7 +216,7 @@ scene.add(new THREE.HemisphereLight(0x8592b8,0x2a2622,0.7));
 const moon=new THREE.DirectionalLight(0xb8c8ff,0.45);moon.position.set(-20,40,-10);scene.add(moon);
 const lights=[[0,6,0,0xffb060,1.2,26],[-24,6,20,0xffd090,1,22],[22,6,-18,0xfff0c0,1.1,22]].map(([x,y,z,c,i,dd])=>{const l=new THREE.PointLight(c,i,dd);l.position.set(x,y,z);scene.add(l);return l});
 
-const VERSION='1.2.0';// bump on every update: 1.0.1 = fix, 1.1.0 = new feature
+const VERSION='1.3.0';// bump on every update: 1.0.1 = fix, 1.1.0 = new feature
 $('ver').textContent='VERSION '+VERSION;
 const flat=c=>new THREE.MeshLambertMaterial({color:c});
 const basic=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:o!=null,opacity:o??1});
@@ -272,66 +272,74 @@ const clearSpot=()=>true;
 const plane=(w,h,mat,x,y,z,ry=0)=>{const m=mesh(new THREE.PlaneGeometry(w,h),mat,x,y,z);m.rotation.set(-Math.PI/2,0,ry);return m};
 const free=(x,z,r)=>groundAt(x,z,r,0)<=.05&&colliders.every(c=>Math.hypot(x-c.x,z-c.z)>c.r+r);
 const inWater=()=>false;
-// ---- OLD MALL: untextured, two department stores (team bases) joined by a concourse of shops, food courts and loading docks ----
-scene.background=new THREE.Color(0xddd6c8);scene.fog=new THREE.Fog(0xddd6c8,26,78);camera.far=90;camera.updateProjectionMatrix();
-scene.add(new THREE.HemisphereLight(0xfff6e6,0x8a7f6c,.78));moon.color.setHex(0xfff1da);moon.intensity=.34;moon.position.set(18,40,26);
+// ---- NORTHPARK-STYLE MALL: L-shaped concourse, stores off the halls, TJ Maxx (Red) vs Dunham's Sports (Blue) ----
+// layout is drawn in mall-directory pixels (1920 x 1850) then converted: 20 px = 1 m
+scene.background=new THREE.Color(0xddd6c8);scene.fog=new THREE.Fog(0xddd6c8,24,70);camera.far=80;camera.updateProjectionMatrix();
+scene.add(new THREE.HemisphereLight(0xfff6e6,0x8a7f6c,.8));moon.color.setHex(0xfff1da);moon.intensity=.32;moon.position.set(18,40,26);
 for(const l of lights){l.position.set(0,-200,0);l.visible=false}
 const white=flat(0xeee6d6),wall2=flat(0xe2d8c4),floorM=flat(0xa3967f),dark=flat(0x34302c),mid=flat(0x9b958c),glassL=new THREE.MeshPhongMaterial({color:0xbfe2f0,transparent:true,opacity:.28,shininess:100,specular:0xffffff,depthWrite:false}),
   lightP=basic(0xfffbef),redA=flat(0xd8342c),blueA=flat(0x2f6fd8),crateM=white,crateE=mid,
   teal=flat(0x3f8b86),mauve=flat(0xb27f8c),brass=flat(0xb8975a),plant=flat(0x6f8250),tileD=flat(0x857762);
+const SC={green:flat(0x3f7a4a),red:flat(0xa9443a),teal:flat(0x3a6f77),purple:flat(0x6e6383),navy:flat(0x34446e),gray:flat(0x7d7b78)};
 plane(220,220,floorM,0,0,0);
-// worn tile bands down the concourse
-for(const z of[-4.6,0,4.6])mesh(new THREE.BoxGeometry(36*K,.02,.5),tileD,0,.011,z*K);
-const S2=f=>{f(1);f(-1)};
-const WL=(x,z,w,d,h=6,m=white)=>solid(x,z,w>2.5?w*K:w,d>2.5?d*K:d,h,m);
-const MB=(x,z,w,d,h=6,m=white,y0=0)=>solid(x*K,z*K,w*K,d*K,h,m,y0);
-const LP=(x,z,w=2.4)=>mesh(new THREE.BoxGeometry(w,.05,.6),lightP,x*K,5.97,z*K);
-// outer walls
-MB(0,-30.25,61,.5,7,wall2);MB(0,30.25,61,.5,7,wall2);MB(-30.25,0,.5,61,7,wall2);MB(30.25,0,.5,61,7,wall2);
-S2(s=>{
-  const p=(x,z,w,d,h,m,y0)=>MB(x*s,z*s,w,d,h,m,y0),L=(x,z,w)=>LP(x*s,z*s,w);
-  // ===== department store (team base) =====
-  p(-18,-10,.5,4);p(-18,0,.5,5);p(-18,10,.5,4);                       // storefront, two wide entrances
-  p(-18,-5.25,.5,5.5,6,mid,2.6);p(-18,5.25,.5,5.5,6,mid,2.6);          // half-down security shutters
-  p(-27.5,-12,5,.5);p(-19.5,-12,3,.5);p(-27.5,12,5,.5);p(-19.5,12,3,.5); // side walls, a door each
-  p(-24,0,12,24,6.3,white,6);L(-24,-6);L(-24,6);L(-21,0);
-  mesh(new THREE.BoxGeometry(.06,2.2,10),s>0?redA:blueA,-29.97*K*s,3.2,0);
-  p(-21,-4.2,3,.4,1.3,brass);p(-21,4.2,3,.4,1.3,brass);p(-21,0,1,3,1.1,teal); // clothing racks, register
-  p(-23.5,-8.5,2,2,1.2,mauve);p(-23.5,8.5,2,2,1.2,mauve);p(-28.6,-9,2,4,2.4,mid);p(-28.6,9,2,4,2.4,mid); // displays, shelving
-  // ===== concourse =====
-  p(-14.5,0,7,12,6.3,white,6);L(-14.5,-3);L(-14.5,3);                   // covered ends, skylight in the middle
-  solid(0,-6.6*K*s,22*K,2.2*K,3.6,white,3.25);for(let i=0;i<7;i++)solid(s*(-11*K-7+i),-6.6*K*s,1,2.2*K,.52*(i+1),wall2); // upper walkway + stairs
-  mesh(new THREE.BoxGeometry(22*K,1,.05),glassL,0,4.1,(-6.6+1.05)*K*s);mesh(new THREE.BoxGeometry(22*K,.06,.08),brass,0,4.6,(-6.6+1.05)*K*s);
-  for(const x of[-11,-5.5,0,5.5,11])p(x,-6.6,.4,.4,3.25,mid);
-  p(-9,2.8,2.6,2.6,2.6,mauve);p(-9,2.8,.3,.3,3.4,brass);               // closed kiosk (head-high cover)
-  p(-4.5,-3,3,1.2,1,plant);p(-13,3.8,2.4,.6,.55,wall2);p(-13,-3.6,1.2,1.2,1.1,teal); // planter, bench, info stand
-  p(-2.4,3.6,1.6,1.6,2.8,white);                                        // directory sign pillar
-  // ===== shop row =====
-  const types=[0,1,0,0,1];
-  for(let i=0;i<5;i++){const x0=-17+6.8*i,cx=x0+3.4;p(x0,-12,.5,8);
-    if(types[i]===0){p(cx-2.9,-8,1,.5);p(cx+2.9,-8,1,.5);p(cx,-8,4.8,.5,6,mid,2.4);   // open shop, shutter half down
-      p(cx,-14,4,1,1.1,teal);p(x0+.8,-12,.6,4.6,2,mid);p(cx+1.5,-10.6,1.4,1.4,1.2,white);
-      p(x0+1.4,-16,2.8,.5);p(x0+5.4,-16,2.8,.5)}                          // back door to service hall
-    else{p(cx,-8,6.8,.5,6,mid);p(cx,-16,6.8,.5)}}                         // shuttered shop
-  p(17,-12,.5,8);p(0,-12,34,8,6.3,white,6);for(const x of[-13.6,-6.8,0,6.8,13.6])L(x,-12,1.6);
-  // ===== service hall behind the shops =====
-  p(-13,-19.5,8,.5);p(0,-19.5,12,.5);p(13,-19.5,8,.5);p(0,-17.75,34,3.5,4,white,3.6);
-  p(-4,-17.9,1.4,1.4,1.2,mid);p(10,-18.2,.8,2,1.6,dark);
-  // ===== food court =====
-  p(0,-24.75,34,10.5,6.3,white,6);for(const x of[-12,-4,4,12])L(x,-24.75);
-  for(const x of[-12,-4,4,12]){p(x,-28.4,4,1,1.1,teal);p(x,-29.6,4,.8,2.6,wall2);p(x-2.25,-28.6,.5,2.8,2.6,mid)}
-  for(const [x,z] of[[-12,-23],[-6.5,-25],[-1,-22.5],[4.5,-24.5],[10,-22.5],[13.5,-25.5]])p(x,z,1.4,1.4,.8,white);
-  p(-8.5,-21.8,.6,.6,6,mid);p(7.5,-26.6,.6,.6,6,mid);p(1.5,-26.4,3.4,.5,2.6,mauve);     // pillars, partition
-  // ===== loading dock =====
-  p(-17.25,-14.5,.5,5);p(-17.25,-21.3,.5,2.6);p(-17.25,-28.4,.5,3.2);  // wall between dock and food court, two gaps
-  p(-24,-22,2,5,2.6,mid);p(-27.5,-27,1.6,1.6,1.2);p(-21,-27.5,1.6,1.6,2.4);p(-20.3,-16.5,1.6,2.6,1.6,dark);
-  p(-27,-17,3,.5,3.4);p(-23.5,-14,1.4,1.4,1.2,wall2);p(-28.5,-22.5,1.6,1.6,1.2)
-});
-MB(0,0,4,4,.9,teal);MB(0,0,1.1,1.1,2.4,white);                            // dry fountain + sculpture
-for(const x of[-6,0,6])LP(x,-12);
-const FLAGHOME=[new THREE.Vector3(-25*K,0,0),new THREE.Vector3(25*K,0,0)];
-const TSP=[[[-27.5,-5],[-27.5,5],[-28,0],[-22.5,-6],[-22.5,6],[-28,-3]],[[27.5,5],[27.5,-5],[28,0],[22.5,6],[22.5,-6],[28,3]]].map(t=>t.map(([x,z])=>[x*K,z*K]));
-const flag=mesh(new THREE.PlaneGeometry(1.4,.9,6,2),new THREE.MeshPhongMaterial({color:0xd8342c,side:THREE.DoubleSide,flatShading:true}),-29.6*K,4.6,-4*K);flag.rotation.y=Math.PI/2;flag.userData.dyn=true;
+const PX=.05,px2x=p=>(p-960)*PX,px2z=p=>(p-925)*PX;
+const S2=f=>{f(1);f(-1)};const WL=(x,z,w,d,h=6,m=white)=>solid(x,z,w,d,h,m);
+// rooms: [x0,y0,x1,y1] in px. walk=false rooms are closed shops (their storefront walls take the shop colour)
+const ROOMS=[
+  // closed shops
+  ['A3',0,1150,290,1360,0,'green'],['oldstock',20,1370,200,1380,0,'green'],['114',590,1100,690,1280,0,'green'],['122',790,1210,890,1280,0,'green'],
+  ['anchor',790,900,1170,1280,0,'gray'],['128',1070,1210,1170,1280,0,'purple'],['140',1310,1090,1560,1280,0,'purple'],
+  ['362',250,1400,300,1590,0,'red'],['352',480,1400,545,1700,0,'red'],['294',1080,1340,1170,1400,0,'red'],['266',1300,1340,1370,1400,0,'teal'],
+  ['158',1510,870,1650,1070,0,'purple'],['230',1720,940,1800,1240,0,'navy'],['204',1720,380,1850,470,0,'navy'],['jcp',1800,940,1915,1540,0,'gray'],
+  ['198',1450,150,1640,300,0,'navy'],
+  // open shops
+  ['tjmaxx',20,1390,210,1710,1,'gray'],['dunhams',1130,40,1460,230,1,'gray'],
+  ['oldnavy',380,1100,480,1280,1,'green'],['112',480,1100,590,1280,1,'green'],['120',690,1100,790,1280,1,'green'],
+  ['joann',300,1400,480,1700,1,'red'],['348',545,1400,710,1700,1,'red'],['318',710,1400,940,1700,1,'red'],['310',1010,1400,1170,1700,1,'red'],
+  ['134',1170,1090,1310,1280,1,'purple'],['150',1560,1090,1650,1280,1,'purple'],['280',1170,1480,1270,1660,1,'teal'],
+  ['ulta',1370,1400,1720,1660,1,'teal'],['166',1510,640,1650,870,1,'purple'],['212',1720,470,1850,720,1,'navy'],['224',1720,780,1850,940,1,'navy'],
+  ['184',1440,440,1650,620,1,'purple'],['186',1200,240,1330,470,1,'purple'],
+  // halls (all one connected space)
+  ['H',210,1280,1720,1400,2],['H',290,1090,380,1280,2],['H',210,1400,300,1600,2],['H',940,1400,1010,1700,2],['H',1170,1400,1370,1480,2],
+  ['H',1270,1480,1370,1660,2],['H',1720,1240,1800,1540,2],['H',1650,620,1720,1280,2],['H',1720,720,1850,780,2],['H',1460,300,1720,440,2],
+  ['H',1650,440,1720,620,2],['H',1330,230,1460,440,2]];
+const DOORS=[[200,1470,220,1590],[1330,220,1450,240],[370,1150,390,1230],[400,1270,460,1290],[500,1270,570,1290],[710,1270,770,1290],
+  [330,1390,450,1410],[290,1450,310,1560],[570,1390,690,1410],[760,1390,900,1410],[930,1550,950,1650],[1000,1460,1020,1640],[1030,1390,1150,1410],
+  [1190,1270,1280,1290],[1570,1270,1640,1290],[1640,1110,1660,1200],[1260,1520,1280,1640],[1500,1390,1640,1410],[1360,1500,1380,1620],[1710,1420,1730,1520],
+  [1640,680,1660,820],[1710,520,1730,680],[1710,800,1730,900],[1640,480,1660,580],[1480,430,1600,450],[1320,300,1340,420],[1180,1470,1260,1490]];
+const CPX=10,NX=192,NZ=186,RID=new Int16Array(NX*NZ).fill(-1);
+ROOMS.forEach((r,k)=>{const id=r[5]===2?999:k;for(let i=Math.floor(r[1]/CPX);i<Math.ceil(r[3]/CPX);i++)for(let j=Math.floor(r[2]/CPX);j<Math.ceil(r[4]/CPX);j++)if(i>=0&&j>=0&&i<NX&&j<NZ)RID[i*NZ+j]=id});
+const rid=(i,j)=>i<0||j<0||i>=NX||j>=NZ?-1:RID[i*NZ+j],walkI=id=>id===999||(id>=0&&ROOMS[id][5]===1);
+const isDoor=(x,y)=>DOORS.some(d=>x>=d[0]&&x<=d[2]&&y>=d[1]&&y<=d[3]);
+const wallCol=(a,b)=>{const s=id=>id>=0&&id!==999?SC[ROOMS[id][6]]:null;if(a===999)return s(b)||wall2;if(b===999)return s(a)||wall2;return wall2};
+// walk every cell edge, merge runs, and raise a wall (or a door header) where two different spaces meet
+function edgeRuns(vert){for(let L=1;L<(vert?NX:NZ);L++){let run=null;const flush=()=>{if(!run)return;const n=run.n,a=run.a;
+      if(vert){const x=px2x(L*CPX),z=px2z((a+n/2)*CPX);solid(x,z,.3,n*CPX*PX,6,run.m,run.door?2.8:0)}else{const z=px2z(L*CPX),x=px2x((a+n/2)*CPX);solid(x,z,n*CPX*PX,.3,6,run.m,run.door?2.8:0)}run=null};
+    for(let t=0;t<(vert?NZ:NX);t++){const A=vert?rid(L-1,t):rid(t,L-1),Bq=vert?rid(L,t):rid(t,L);let need=A!==Bq&&(walkI(A)||walkI(Bq)),door=false,m=null;
+      if(need){door=walkI(A)&&walkI(Bq)&&(vert?isDoor(L*CPX,(t+.5)*CPX):isDoor((t+.5)*CPX,L*CPX));m=wallCol(A,Bq)}
+      if(need&&run&&run.m===m&&run.door===door&&run.a+run.n===t)run.n++;else{flush();if(need)run={a:t,n:1,m,door}}}flush()}}
+edgeRuns(true);edgeRuns(false);
+solid(0,0,98,98,6.3,white,6);                                              // roof
+const RC=nm=>{const r=ROOMS.find(q=>q[0]===nm);return{x:px2x((r[1]+r[3])/2),z:px2z((r[2]+r[4])/2),w:(r[3]-r[1])*PX,d:(r[4]-r[2])*PX}};
+// ceiling lights down the halls
+for(const [x0,y0,x1,y1] of ROOMS.filter(r=>r[5]===2).map(r=>r.slice(1,5))){const w=(x1-x0)*PX,d=(y1-y0)*PX,along=w>d,n=Math.max(1,Math.floor((along?w:d)/7));
+  for(let k=0;k<n;k++){const f=(k+.5)/n;mesh(new THREE.BoxGeometry(along?2.2:.6,.05,along?.6:2.2),lightP,px2x(along?x0+(x1-x0)*f:(x0+x1)/2),5.97,px2z(along?(y0+y1)/2:y0+(y1-y0)*f))}}
+// shop fittings: racks, counters, shelves (kept clear of the doors)
+const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
+for(const r of ROOMS.filter(q=>q[5]===1)){const c=RC(r[0]),col=SC[r[6]],big=c.w*c.d>120;
+  if(r[0]==='tjmaxx'||r[0]==='dunhams'){mesh(new THREE.BoxGeometry(r[0]==='tjmaxx'?.06:6,2.2,r[0]==='tjmaxx'?6:.06),r[0]==='tjmaxx'?redA:blueA,r[0]==='tjmaxx'?px2x(22):c.x,3.2,r[0]==='tjmaxx'?c.z:px2z(42));}
+  const along=c.w>c.d,rows=Math.max(1,Math.floor((along?c.d:c.w)/3.4)-1);
+  for(let k=0;k<rows;k++){const f=(k+1)/(rows+1),len=(along?c.w:c.d)*.42,tall=rnd()<.35;
+    const x=along?c.x+(rnd()-.5)*c.w*.2:c.x-c.w/2+c.w*f,z=along?c.z-c.d/2+c.d*f:c.z+(rnd()-.5)*c.d*.2;
+    solid(x,z,along?len:.5,along?.5:len,tall?2.1:1.3,tall?mid:(k%2?brass:col))}
+  if(big)solid(c.x+c.w*.3,c.z-c.d*.3,1.6,1.6,1.1,teal)}
+// hall furniture: planters, kiosks, benches, a fountain in the food court
+const HF=[[520,1340,'k'],[820,1340,'p'],[1100,1340,'k'],[1420,1340,'p'],[1600,1330,'b'],[1580,370,'k'],[1270,1440,'f'],[335,1180,'b'],[255,1500,'p'],[1760,1400,'k']];
+for(const [x,y,t] of HF){const X=px2x(x),Z=px2z(y);if(t==='k'){solid(X,Z,1.8,1.8,2.5,mauve);solid(X,Z,2.2,2.2,.9,white)}else if(t==='p')solid(X,Z,2.6,1.2,1,plant);
+  else if(t==='b')solid(X,Z,1.8,.6,.55,brass);else{solid(X,Z,3.2,3.2,.8,teal);solid(X,Z,.8,.8,2,white)}}
+const FLAGHOME=[new THREE.Vector3(px2x(90),0,px2z(1540)),new THREE.Vector3(px2x(1260),0,px2z(120))];
+const TSP=[[[50,1420],[60,1660],[160,1430],[150,1680],[60,1540],[170,1600]],[[1160,80],[1420,80],[1180,190],[1300,70],[1420,170],[1200,120]]].map(t=>t.map(([x,y])=>[px2x(x),px2z(y)]));
+const flag=mesh(new THREE.PlaneGeometry(1.4,.9,6,2),new THREE.MeshPhongMaterial({color:0xd8342c,side:THREE.DoubleSide,flatShading:true}),px2x(24),4.6,px2z(1470));flag.rotation.y=Math.PI/2;flag.userData.dyn=true;
 const fireCones=[];
 function mergeGeos(objs,isMesh){let nv=0,ni=0;for(const o of objs){nv+=o.geometry.attributes.position.count;ni+=o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count}
   const pos=new Float32Array(nv*3),nor=isMesh?new Float32Array(nv*3):null,uv=isMesh?new Float32Array(nv*2):null,idx=new Uint32Array(ni),v=new THREE.Vector3(),nm=new THREE.Matrix3();let vo=0,io=0;
@@ -1474,7 +1482,7 @@ function push(p,r){for(const c of colliders){const dx=p.x-c.x,dz=p.z-c.z,dd=Math
 const mapC=$('map').getContext('2d');
 function drawMap(){const c=mapC,S=150,s=1.55;c.clearRect(0,0,S,S);c.save();
   c.translate(S/2,S/2);c.rotate(P.yaw);c.translate(-P.pos.x*s,-P.pos.z*s);
-  c.strokeStyle='rgba(241,234,216,.6)';c.lineWidth=2;c.strokeRect(-30*s,-30*s,60*s,60*s);if(mode==='zm'){c.fillStyle='#ff3b30';for(const [x,z] of spawnPts)c.fillRect(x*s-2,z*s-2,4,4)}
+  c.strokeStyle='rgba(241,234,216,.6)';c.lineWidth=2;c.strokeRect(-HX*s,-HZ*s,2*HX*s,2*HZ*s);if(mode==='zm'){c.fillStyle='#ff3b30';for(const [x,z] of spawnPts)c.fillRect(x*s-2,z*s-2,4,4)}
   c.fillStyle='rgba(241,234,216,.3)';for(const b of boxes)if(b.h>.5&&b.y0<3)c.fillRect((b.x-b.w/2)*s,(b.z-b.d/2)*s,b.w*s,b.d*s);
   if(mode==='zm')for(const st of ST){c.fillStyle=st.kind==='perk'?PERKS[st.perk].css:st.kind==='box'?'#9fe8ff':st.kind==='upgrade'?'#c58bff':'#ffe27a';c.fillRect(st.x*s-3,st.z*s-3,6,6)}
   c.fillStyle='#ff3b30';for(const e of enemies){c.beginPath();c.arc(e.g.position.x*s,e.g.position.z*s,e.type==='brute'?4:2.6,0,7);c.fill()}
