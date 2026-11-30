@@ -216,7 +216,7 @@ scene.add(new THREE.HemisphereLight(0x8592b8,0x2a2622,0.7));
 const moon=new THREE.DirectionalLight(0xb8c8ff,0.45);moon.position.set(-20,40,-10);scene.add(moon);
 const lights=[[0,6,0,0xffb060,1.2,26],[-24,6,20,0xffd090,1,22],[22,6,-18,0xfff0c0,1.1,22]].map(([x,y,z,c,i,dd])=>{const l=new THREE.PointLight(c,i,dd);l.position.set(x,y,z);scene.add(l);return l});
 
-const VERSION='1.3.0';// bump on every update: 1.0.1 = fix, 1.1.0 = new feature
+const VERSION='1.4.0';// bump on every update: 1.0.1 = fix, 1.1.0 = new feature
 $('ver').textContent='VERSION '+VERSION;
 const flat=c=>new THREE.MeshLambertMaterial({color:c});
 const basic=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:o!=null,opacity:o??1});
@@ -274,14 +274,14 @@ const free=(x,z,r)=>groundAt(x,z,r,0)<=.05&&colliders.every(c=>Math.hypot(x-c.x,
 const inWater=()=>false;
 // ---- NORTHPARK-STYLE MALL: L-shaped concourse, stores off the halls, TJ Maxx (Red) vs Dunham's Sports (Blue) ----
 // layout is drawn in mall-directory pixels (1920 x 1850) then converted: 20 px = 1 m
-scene.background=new THREE.Color(0xddd6c8);scene.fog=new THREE.Fog(0xddd6c8,24,70);camera.far=80;camera.updateProjectionMatrix();
-scene.add(new THREE.HemisphereLight(0xfff6e6,0x8a7f6c,.8));moon.color.setHex(0xfff1da);moon.intensity=.32;moon.position.set(18,40,26);
+scene.background=new THREE.Color(0xe9edf0);scene.fog=new THREE.Fog(0xe9edf0,26,74);camera.far=80;camera.updateProjectionMatrix();
+scene.add(new THREE.HemisphereLight(0xffffff,0xb4bcc6,.8));moon.color.setHex(0xffffff);moon.intensity=.4;moon.position.set(18,40,26);
 for(const l of lights){l.position.set(0,-200,0);l.visible=false}
-const white=flat(0xeee6d6),wall2=flat(0xe2d8c4),floorM=flat(0xa3967f),dark=flat(0x34302c),mid=flat(0x9b958c),glassL=new THREE.MeshPhongMaterial({color:0xbfe2f0,transparent:true,opacity:.28,shininess:100,specular:0xffffff,depthWrite:false}),
+const white=flat(0xf3f4f5),wall2=flat(0xe4e7ea),floorM=flat(0xc9ced3),dark=flat(0x2b2f35),mid=flat(0x9aa1a9),glassL=new THREE.MeshPhongMaterial({color:0xbfe2f0,transparent:true,opacity:.28,shininess:100,specular:0xffffff,depthWrite:false}),
   lightP=basic(0xfffbef),redA=flat(0xd8342c),blueA=flat(0x2f6fd8),crateM=white,crateE=mid,
-  teal=flat(0x3f8b86),mauve=flat(0xb27f8c),brass=flat(0xb8975a),plant=flat(0x6f8250),tileD=flat(0x857762);
-const SC={green:flat(0x3f7a4a),red:flat(0xa9443a),teal:flat(0x3a6f77),purple:flat(0x6e6383),navy:flat(0x34446e),gray:flat(0x7d7b78)};
-plane(220,220,floorM,0,0,0);
+  teal=flat(0xd5dade),mauve=flat(0xbfc5cb),brass=flat(0xaab1b8),plant=flat(0xd0d5da),tileD=flat(0xb9bfc5);
+const SC={green:white,red:white,teal:white,purple:white,navy:white,gray:white};
+plane(220,220,floorM,0,0,0);{const g=new THREE.GridHelper(96,48,0xb4bbc2,0xbcc2c8);g.position.y=.01;g.material.transparent=true;g.material.opacity=.5;scene.add(g)}
 const PX=.05,px2x=p=>(p-960)*PX,px2z=p=>(p-925)*PX;
 const S2=f=>{f(1);f(-1)};const WL=(x,z,w,d,h=6,m=white)=>solid(x,z,w,d,h,m);
 // rooms: [x0,y0,x1,y1] in px. walk=false rooms are closed shops (their storefront walls take the shop colour)
@@ -299,24 +299,25 @@ const ROOMS=[
   ['134',1170,1090,1310,1280,1,'purple'],['150',1560,1090,1650,1280,1,'purple'],['280',1170,1480,1270,1660,1,'teal'],
   ['ulta',1370,1400,1720,1660,1,'teal'],['166',1510,640,1650,870,1,'purple'],['212',1720,470,1850,720,1,'navy'],['224',1720,780,1850,940,1,'navy'],
   ['184',1440,440,1650,620,1,'purple'],['186',1200,240,1330,470,1,'purple'],
-  // halls (all one connected space)
-  ['H',210,1280,1720,1400,2],['H',290,1090,380,1280,2],['H',210,1400,300,1600,2],['H',940,1400,1010,1700,2],['H',1170,1400,1370,1480,2],
-  ['H',1270,1480,1370,1660,2],['H',1720,1240,1800,1540,2],['H',1650,620,1720,1280,2],['H',1720,720,1850,780,2],['H',1460,300,1720,440,2],
-  ['H',1650,440,1720,620,2],['H',1330,230,1460,440,2]];
-const DOORS=[[200,1470,220,1590],[1330,220,1450,240],[370,1150,390,1230],[400,1270,460,1290],[500,1270,570,1290],[710,1270,770,1290],
-  [330,1390,450,1410],[290,1450,310,1560],[570,1390,690,1410],[760,1390,900,1410],[930,1550,950,1650],[1000,1460,1020,1640],[1030,1390,1150,1410],
-  [1190,1270,1280,1290],[1570,1270,1640,1290],[1640,1110,1660,1200],[1260,1520,1280,1640],[1500,1390,1640,1410],[1360,1500,1380,1620],[1710,1420,1730,1520],
-  [1640,680,1660,820],[1710,520,1730,680],[1710,800,1730,900],[1640,480,1660,580],[1480,430,1600,450],[1320,300,1340,420],[1180,1470,1260,1490]];
+  // halls (all one connected space) - widened
+  ['H',210,1240,1730,1440,2],['H',260,1050,420,1240,2],['H',210,1440,320,1610,2],['H',920,1440,1030,1700,2],['H',1170,1440,1390,1510,2],
+  ['H',1260,1510,1390,1660,2],['H',1730,1220,1810,1540,2],['H',1600,620,1770,1240,2],['H',1770,720,1850,800,2],['H',1440,280,1770,460,2],
+  ['H',1600,460,1770,620,2],['H',1300,220,1470,460,2]];
 const CPX=10,NX=192,NZ=186,RID=new Int16Array(NX*NZ).fill(-1);
 ROOMS.forEach((r,k)=>{const id=r[5]===2?999:k;for(let i=Math.floor(r[1]/CPX);i<Math.ceil(r[3]/CPX);i++)for(let j=Math.floor(r[2]/CPX);j<Math.ceil(r[4]/CPX);j++)if(i>=0&&j>=0&&i<NX&&j<NZ)RID[i*NZ+j]=id});
 const rid=(i,j)=>i<0||j<0||i>=NX||j>=NZ?-1:RID[i*NZ+j],walkI=id=>id===999||(id>=0&&ROOMS[id][5]===1);
-const isDoor=(x,y)=>DOORS.some(d=>x>=d[0]&&x<=d[2]&&y>=d[1]&&y<=d[3]);
+const DOORSET=new Set();
+{const groups=new Map();for(const vert of[true,false])for(let L=1;L<(vert?NX:NZ);L++)for(let t=0;t<(vert?NZ:NX);t++){const A=vert?rid(L-1,t):rid(t,L-1),Bq=vert?rid(L,t):rid(t,L);
+    if(A===Bq||!walkI(A)||!walkI(Bq))continue;if(A!==999&&Bq!==999)continue;const st=A===999?Bq:A,k=(vert?'v':'h')+L+':'+st;(groups.get(k)||groups.set(k,[]).get(k)).push(t)}
+  for(const [k,ts] of groups){ts.sort((a,b)=>a-b);let s0=0;for(let i=1;i<=ts.length;i++)if(i===ts.length||ts[i]!==ts[i-1]+1){const n=i-s0;
+      if(n>=5){const base=/:(\d+)$/.exec(k)[1],big=['tjmaxx','dunhams'].includes(ROOMS[+base][0]),w=Math.min(n-2,big?14:9),st=ts[s0]+Math.floor((n-w)/2);for(let q=0;q<w;q++)DOORSET.add(k.split(':')[0]+':'+(st+q))}s0=i}}}
+const isDoorE=(vert,L,t)=>DOORSET.has((vert?'v':'h')+L+':'+t);
 const wallCol=(a,b)=>{const s=id=>id>=0&&id!==999?SC[ROOMS[id][6]]:null;if(a===999)return s(b)||wall2;if(b===999)return s(a)||wall2;return wall2};
 // walk every cell edge, merge runs, and raise a wall (or a door header) where two different spaces meet
 function edgeRuns(vert){for(let L=1;L<(vert?NX:NZ);L++){let run=null;const flush=()=>{if(!run)return;const n=run.n,a=run.a;
       if(vert){const x=px2x(L*CPX),z=px2z((a+n/2)*CPX);solid(x,z,.3,n*CPX*PX,6,run.m,run.door?2.8:0)}else{const z=px2z(L*CPX),x=px2x((a+n/2)*CPX);solid(x,z,n*CPX*PX,.3,6,run.m,run.door?2.8:0)}run=null};
     for(let t=0;t<(vert?NZ:NX);t++){const A=vert?rid(L-1,t):rid(t,L-1),Bq=vert?rid(L,t):rid(t,L);let need=A!==Bq&&(walkI(A)||walkI(Bq)),door=false,m=null;
-      if(need){door=walkI(A)&&walkI(Bq)&&(vert?isDoor(L*CPX,(t+.5)*CPX):isDoor((t+.5)*CPX,L*CPX));m=wallCol(A,Bq)}
+      if(need){door=walkI(A)&&walkI(Bq)&&isDoorE(vert,L,t);m=wallCol(A,Bq)}
       if(need&&run&&run.m===m&&run.door===door&&run.a+run.n===t)run.n++;else{flush();if(need)run={a:t,n:1,m,door}}}flush()}}
 edgeRuns(true);edgeRuns(false);
 solid(0,0,98,98,6.3,white,6);                                              // roof
@@ -334,7 +335,7 @@ for(const r of ROOMS.filter(q=>q[5]===1)){const c=RC(r[0]),col=SC[r[6]],big=c.w*
     solid(x,z,along?len:.5,along?.5:len,tall?2.1:1.3,tall?mid:(k%2?brass:col))}
   if(big)solid(c.x+c.w*.3,c.z-c.d*.3,1.6,1.6,1.1,teal)}
 // hall furniture: planters, kiosks, benches, a fountain in the food court
-const HF=[[520,1340,'k'],[820,1340,'p'],[1100,1340,'k'],[1420,1340,'p'],[1600,1330,'b'],[1580,370,'k'],[1270,1440,'f'],[335,1180,'b'],[255,1500,'p'],[1760,1400,'k']];
+const HF=[[520,1340,'k'],[820,1340,'p'],[1100,1340,'k'],[1420,1340,'p'],[1620,1330,'b'],[1685,820,'p'],[1685,1060,'k'],[1600,370,'k'],[1280,1475,'f'],[340,1150,'b'],[265,1520,'p'],[1770,1400,'k']];
 for(const [x,y,t] of HF){const X=px2x(x),Z=px2z(y);if(t==='k'){solid(X,Z,1.8,1.8,2.5,mauve);solid(X,Z,2.2,2.2,.9,white)}else if(t==='p')solid(X,Z,2.6,1.2,1,plant);
   else if(t==='b')solid(X,Z,1.8,.6,.55,brass);else{solid(X,Z,3.2,3.2,.8,teal);solid(X,Z,.8,.8,2,white)}}
 const FLAGHOME=[new THREE.Vector3(px2x(90),0,px2z(1540)),new THREE.Vector3(px2x(1260),0,px2z(120))];
@@ -746,6 +747,7 @@ function pop(txt){const e=document.createElement('div');e.className='pop';e.text
 function addPts(n,show=true){n*=dblT>0?2:1;points+=n;score+=n;if(show)pop('+'+n)}
 function hitmark(kill){hitTick(kill);const h=$('hm');h.className=kill?'kill':'';h.style.opacity=1;clearTimeout(hitmark.t);hitmark.t=setTimeout(()=>h.style.opacity=0,kill?220:110)}
 const W=()=>slots[cur];
+{const SIGHTFIX={ak:.12,carbine:.143,lmg:.119,rpg:.1};for(const k in SIGHTFIX)if(GUNS[k])GUNS[k].sightY=SIGHTFIX[k]}
 const magMax=s=>s.up?Math.ceil(s.def.mag*1.5):s.def.mag,resMax=s=>s.up?Math.ceil(s.def.res*1.5):s.def.res,gunName=s=>s.def.name+(s.up?' Mk II':'');
 function showGun(){for(const id in GUNS)GUNS[id].g.visible=false;const s=W();if(s&&!meleeHold){s.def.g.visible=true;for(const m of s.def.mats)m.emissive.setHex(s.up?0x2a0c48:0);applyWrap(s.def.id)}}
 function giveGun(id){const def=GUNS[id],have=slots.find(s=>s.def===def);
