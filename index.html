@@ -149,6 +149,7 @@ button.lnk{font:inherit;font-weight:700;padding:0;min-height:0;opacity:1;text-de
 
 <div class="ov" id="menu">
   <h1 class="ttl">Null Sector</h1>
+  <div id="ver" style="font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:.08em;color:rgba(29,34,40,.6);margin:-2px 0 4px"></div>
   <div class="sub">Test Facility · Red vs Blue</div>
   <div class="keys" id="keys" hidden>
     <kbd>WASD</kbd><span>Move. Shift sprints, C crouches, C while sprinting slides</span>
@@ -172,7 +173,6 @@ button.lnk{font:inherit;font-weight:700;padding:0;min-height:0;opacity:1;text-de
   <div class="rec" id="mpnote">Online: everyone you share this page with joins the same game and gets put on the smaller team.</div>
   <div class="rec" id="rec" style="margin-top:6px"></div></div>
 </div>
-<div id="ver" style="position:fixed;left:12px;bottom:8px;font:600 13px 'Barlow Condensed',sans-serif;letter-spacing:.04em;color:rgba(29,34,40,.55);pointer-events:none;z-index:50"></div>
 <div class="ov mid" id="pause" hidden><h1 class="ttl">Paused</h1><div class="opts" style="justify-content:center;margin-top:14px"><label class="cs">Volume <input type="range" id="vol2" min="0" max="1" step="0.05"></label><label class="cs">Sensitivity <input type="range" id="sens2" min="0.3" max="2.5" step="0.05"></label><label class="cs ck"><input type="checkbox" id="assist2"> Aim assist</label></div>
   <div class="menu" style="margin-top:8px"><button id="resume">Resume</button><button id="quit">Leave match</button></div></div>
 <div class="ov" id="armory" hidden><h1 class="ttl" style="font-size:clamp(48px,9vw,84px)">Armory</h1><div class="sub" id="lvlbar" style="margin:4px 0 6px"></div><div class="xpb"><i id="lvlfill"></i></div>
@@ -211,8 +211,8 @@ scene.add(new THREE.HemisphereLight(0x8592b8,0x2a2622,0.7));
 const moon=new THREE.DirectionalLight(0xb8c8ff,0.45);moon.position.set(-20,40,-10);scene.add(moon);
 const lights=[[0,6,0,0xffb060,1.2,26],[-24,6,20,0xffd090,1,22],[22,6,-18,0xfff0c0,1.1,22]].map(([x,y,z,c,i,dd])=>{const l=new THREE.PointLight(c,i,dd);l.position.set(x,y,z);scene.add(l);return l});
 
-const VERSION='1.0.0';// bump on every update: 1.0.1 = fix, 1.1.0 = new feature
-$('ver').textContent='Null Sector v'+VERSION;
+const VERSION='1.0.1';// bump on every update: 1.0.1 = fix, 1.1.0 = new feature
+$('ver').textContent='VERSION '+VERSION;
 const flat=c=>new THREE.MeshLambertMaterial({color:c});
 const basic=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:o!=null,opacity:o??1});
 const R=(a,b)=>a+Math.random()*(b-a);
