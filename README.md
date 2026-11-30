@@ -2,9 +2,10 @@
 
 Browser FPS for PC and Meta Quest (WebXR). Play: open index.html from a hosted link.
 
-Current version: **v1.7.0**
+Current version: **v1.8.0**
 
 ## Changelog
+- **v1.8.0**: New map traced from the Greenwood Park Mall directory (Macy's = Red base, JCPenney = Blue base; Sears, Von Maur and JCPenney Home open). Furniture: shelving rows and checkout counters in the stores, benches, planters and kiosks in the halls.
 - **v1.7.0**: Outlet Mall twice as big, random props removed, walls drawn just in front of their collision so you can't see through them, fixed players/bots/VR popping up onto walls and the roof (the "blank space" bug), sight-ray culling.
 - **v1.6.0**: New map traced from an outlet-mall directory (diagonal wings, Marshalls = Red base, Target = Blue base). Visibility culling: the map is split into 8 m tiles and tiles that are off-screen, too far away or hidden behind walls are not drawn.
 - **v1.5.0**: New map: Atrium Mall. Two floors of shops around a big open atrium, four escalator stairs, glass railings, round centre stage and trees. Red base in the west end store, Blue in the east. Still untextured white.
