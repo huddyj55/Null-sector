@@ -155,7 +155,7 @@ button.lnk{font:inherit;font-weight:700;padding:0;min-height:0;opacity:1;text-de
 <div class="ov" id="menu">
   <h1 class="ttl">Null Sector</h1>
   <div id="ver" style="font:700 15px 'Chakra Petch',sans-serif;letter-spacing:.08em;color:rgba(29,34,40,.6);margin:-2px 0 4px"></div>
-  <div class="sub">Test Facility · Red vs Blue</div>
+  <div class="sub">Old Mall · Red vs Blue</div>
   <div class="keys" id="keys" hidden>
     <kbd>WASD</kbd><span>Move. Shift sprints, C crouches, C while sprinting slides</span>
     <kbd>Mouse</kbd><span>Left fires, right aims down sights</span>
@@ -216,7 +216,7 @@ scene.add(new THREE.HemisphereLight(0x8592b8,0x2a2622,0.7));
 const moon=new THREE.DirectionalLight(0xb8c8ff,0.45);moon.position.set(-20,40,-10);scene.add(moon);
 const lights=[[0,6,0,0xffb060,1.2,26],[-24,6,20,0xffd090,1,22],[22,6,-18,0xfff0c0,1.1,22]].map(([x,y,z,c,i,dd])=>{const l=new THREE.PointLight(c,i,dd);l.position.set(x,y,z);scene.add(l);return l});
 
-const VERSION='1.1.0';// bump on every update: 1.0.1 = fix, 1.1.0 = new feature
+const VERSION='1.2.0';// bump on every update: 1.0.1 = fix, 1.1.0 = new feature
 $('ver').textContent='VERSION '+VERSION;
 const flat=c=>new THREE.MeshLambertMaterial({color:c});
 const basic=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:o!=null,opacity:o??1});
@@ -272,64 +272,63 @@ const clearSpot=()=>true;
 const plane=(w,h,mat,x,y,z,ry=0)=>{const m=mesh(new THREE.PlaneGeometry(w,h),mat,x,y,z);m.rotation.set(-Math.PI/2,0,ry);return m};
 const free=(x,z,r)=>groundAt(x,z,r,0)<=.05&&colliders.every(c=>Math.hypot(x-c.x,z-c.z)>c.r+r);
 const inWater=()=>false;
-scene.background=new THREE.Color(0xe9edf0);scene.fog=new THREE.Fog(0xe9edf0,40,110);
-scene.add(new THREE.HemisphereLight(0xffffff,0xb4bcc6,.85));moon.color.setHex(0xffffff);moon.intensity=.55;moon.position.set(18,40,26);
+// ---- OLD MALL: untextured, two department stores (team bases) joined by a concourse of shops, food courts and loading docks ----
+scene.background=new THREE.Color(0xddd6c8);scene.fog=new THREE.Fog(0xddd6c8,26,78);camera.far=90;camera.updateProjectionMatrix();
+scene.add(new THREE.HemisphereLight(0xfff6e6,0x8a7f6c,.78));moon.color.setHex(0xfff1da);moon.intensity=.34;moon.position.set(18,40,26);
 for(const l of lights){l.position.set(0,-200,0);l.visible=false}
-const white=flat(0xf3f4f5),wall2=flat(0xe4e7ea),floorM=flat(0xd9dde1),dark=flat(0x2b2f35),mid=flat(0x9aa1a9),glassL=new THREE.MeshPhongMaterial({color:0xbfe2f0,transparent:true,opacity:.28,shininess:100,specular:0xffffff,depthWrite:false}),
-  lightP=basic(0xffffff),redA=flat(0xd8342c),blueA=flat(0x2f6fd8),crateM=white,crateE=mid;
+const white=flat(0xeee6d6),wall2=flat(0xe2d8c4),floorM=flat(0xa3967f),dark=flat(0x34302c),mid=flat(0x9b958c),glassL=new THREE.MeshPhongMaterial({color:0xbfe2f0,transparent:true,opacity:.28,shininess:100,specular:0xffffff,depthWrite:false}),
+  lightP=basic(0xfffbef),redA=flat(0xd8342c),blueA=flat(0x2f6fd8),crateM=white,crateE=mid,
+  teal=flat(0x3f8b86),mauve=flat(0xb27f8c),brass=flat(0xb8975a),plant=flat(0x6f8250),tileD=flat(0x857762);
 plane(220,220,floorM,0,0,0);
-// faint floor grid
-{const g=new THREE.GridHelper(60*K,48,0xc2c8ce,0xc9ced3);g.position.y=.01;g.material.transparent=true;g.material.opacity=.55;scene.add(g)}
-const S2=f=>{f(1);f(-1)};               // place a feature and its point-mirror (x,z)->(-x,-z)
+// worn tile bands down the concourse
+for(const z of[-4.6,0,4.6])mesh(new THREE.BoxGeometry(36*K,.02,.5),tileD,0,.011,z*K);
+const S2=f=>{f(1);f(-1)};
 const WL=(x,z,w,d,h=6,m=white)=>solid(x,z,w>2.5?w*K:w,d>2.5?d*K:d,h,m);
+const MB=(x,z,w,d,h=6,m=white,y0=0)=>solid(x*K,z*K,w*K,d*K,h,m,y0);
+const LP=(x,z,w=2.4)=>mesh(new THREE.BoxGeometry(w,.05,.6),lightP,x*K,5.97,z*K);
 // outer walls
-WL(0,-30.25*K,61,.5,7,wall2);WL(0,30.25*K,61,.5,7,wall2);WL(-30.25*K,0,.5,61,7,wall2);WL(30.25*K,0,.5,61,7,wall2);
+MB(0,-30.25,61,.5,7,wall2);MB(0,30.25,61,.5,7,wall2);MB(-30.25,0,.5,61,7,wall2);MB(30.25,0,.5,61,7,wall2);
 S2(s=>{
-  const X=v=>v*s*K,Z=v=>v*s*K;
-  // team base: front wall with two doors, side walls with one door each
-  WL(X(-18),Z(-6.5),.5,3);WL(X(-18),Z(0),.5,4);WL(X(-18),Z(6.5),.5,3);
-  WL(X(-27.5),Z(-8),5,.5);WL(X(-20),Z(-8),4,.5);WL(X(-27.5),Z(8),5,.5);WL(X(-20),Z(8),4,.5);
-  solid(X(-24),0,12*K,16*K,6.3,white,6);
-  for(const z of[-4,4])mesh(new THREE.BoxGeometry(2.6,.05,.8),lightP,X(-24),5.97,Z(z));
-  mesh(new THREE.BoxGeometry(.06,2.2,10),s>0?redA:blueA,X(-29.97),3.2,0);
-  // base cover
-  WL(X(-21),Z(-3.5),1.6,1.6,1.1);WL(X(-21),Z(3.5),1.6,1.6,1.1);WL(X(-26),Z(0),.8,5,1.3,mid);
-  // north/south labs (point-mirrored), with doors
-  WL(X(-14),Z(-16),8,.5);WL(X(-6),Z(-16),4,.5);WL(X(-4),Z(-26.5),.5,7);WL(X(-4),Z(-18),.5,4);
-  solid(X(-11),Z(-23),14*K,14*K,6.3,white,6);mesh(new THREE.BoxGeometry(3,.05,.8),lightP,X(-11),5.97,Z(-23));
-  for(const i of[0,1,2]){WL(X(-15+i*3.2),Z(-27),1.1,2.2,2.4,dark);mesh(new THREE.BoxGeometry(.9,.04,.04),basic(0x55ff99),X(-15+i*3.2),1.9,Z(-27)+s*1.12)}
-  WL(X(-9),Z(-21),4,1.4,1,white);WL(X(-14),Z(-19.5),3,1.2,1,white);
-  const gp=mesh(new THREE.BoxGeometry(.06,2.4,3.4),glassL,X(-11),1.2,Z(-23.5));
-  WL(X(-7.5),Z(-26),1.6,1.6,1.1);
-  // corner rooms behind the labs: open storage with crates
-  WL(X(-22),Z(-16),8,.5,6);WL(X(-26),Z(-21),.5,1,1.2);
-  WL(X(-24),Z(-22),1.6,1.6,1.2);WL(X(-24),Z(-22),1.6,1.6,2.4,white);WL(X(-21.5),Z(-26),1.6,1.6,1.2);WL(X(-27),Z(-13),1.6,1.6,1.2);
-  // north-centre hall: pillars and low blocks
-  WL(X(-1.8),Z(-22),1,1,6);WL(X(1.8),Z(-26),1,1,6);WL(X(0),Z(-19),3,.8,1.1);WL(X(-1.5),Z(-28),2,1.2,1.2);
-  // corridor cover between base and atrium
-  WL(X(-14),Z(-11),2.4,.6,1.2);WL(X(-13),Z(11),1.4,1.4,1.2);WL(X(-15.5),Z(4),.6,2.4,1.2);
-  // atrium: walkway with stairs and glass rail
-  solid(0,Z(-7),18*K,2.5,3.6,white,3.25);for(let i=0;i<7;i++)solid(s*(-9*K-7+i),Z(-7),1,2.5,.52*(i+1),wall2);
-  mesh(new THREE.BoxGeometry(18*K,1,.05),glassL,0,4.1,Z(-7)+s*1.2);mesh(new THREE.BoxGeometry(18*K,.06,.08),mid,0,4.6,Z(-7)+s*1.2);
-  WL(X(-9),Z(-7),.4,.4,3.25,mid);WL(X(9),Z(-7),.4,.4,3.25,mid);WL(X(0),Z(-7),.4,.4,3.25,mid);
-  // atrium pillars
-  WL(X(-5),Z(-4),1.2,1.2,6.3);WL(X(5),Z(-4),1.2,1.2,6.3);
-  WL(X(-6.5),Z(0),1.4,2.4,1.15);WL(X(3),Z(-2.5),2.2,.6,1.15);
-  // storage hall (NE / SW): shelving aisles, crate stacks
-  WL(X(7),Z(-16),6,.5);WL(X(15),Z(-16),4,.5);WL(X(4),Z(-27),.5,6);WL(X(4),Z(-18.5),.5,5);
-  for(const z of[-20,-24,-28]){WL(X(12.5),Z(z),9,1,3,mid);for(const x of[9,12.5,16])mesh(new THREE.BoxGeometry(1.2,.7,.9),white,X(x),3.35,Z(z))}
-  WL(X(22),Z(-20),1.6,1.6,1.2);WL(X(24.6),Z(-25),2.6,2.6,2.6);WL(X(22.6),Z(-25),1.4,1.4,1.3);WL(X(26),Z(-13),1.6,1.6,1.2);WL(X(21),Z(-12),.6,2.6,1.2);
-  solid(X(17),Z(-23),26*K,14*K,6.3,white,6);for(const x of[9,17,25])mesh(new THREE.BoxGeometry(2.6,.05,.7),lightP,X(x),5.97,Z(-23));
-  // tighter atrium: head-high walls split it into lanes so you can't see across the whole middle
-  WL(X(-12),Z(1.5),.5,5,3.2);WL(X(-7),Z(5.5),5,.5,3.2);WL(X(-3),Z(-5.5),2.6,.5,3.2);
-  WL(X(-10.5),Z(-3),.5,1.6,3.2,mid);WL(X(-1.5),Z(5),.5,1.8,3.2,mid);
-  // storage yard: container, dividing walls
-  WL(X(-25.5),Z(-24),.5,4,3.4);WL(X(-27),Z(-18.5),3,.5,3.4);WL(X(-20),Z(-21),1.4,3.6,2.6,mid);WL(X(-23),Z(-28),2.6,.5,3.4)
+  const p=(x,z,w,d,h,m,y0)=>MB(x*s,z*s,w,d,h,m,y0),L=(x,z,w)=>LP(x*s,z*s,w);
+  // ===== department store (team base) =====
+  p(-18,-10,.5,4);p(-18,0,.5,5);p(-18,10,.5,4);                       // storefront, two wide entrances
+  p(-18,-5.25,.5,5.5,6,mid,2.6);p(-18,5.25,.5,5.5,6,mid,2.6);          // half-down security shutters
+  p(-27.5,-12,5,.5);p(-19.5,-12,3,.5);p(-27.5,12,5,.5);p(-19.5,12,3,.5); // side walls, a door each
+  p(-24,0,12,24,6.3,white,6);L(-24,-6);L(-24,6);L(-21,0);
+  mesh(new THREE.BoxGeometry(.06,2.2,10),s>0?redA:blueA,-29.97*K*s,3.2,0);
+  p(-21,-4.2,3,.4,1.3,brass);p(-21,4.2,3,.4,1.3,brass);p(-21,0,1,3,1.1,teal); // clothing racks, register
+  p(-23.5,-8.5,2,2,1.2,mauve);p(-23.5,8.5,2,2,1.2,mauve);p(-28.6,-9,2,4,2.4,mid);p(-28.6,9,2,4,2.4,mid); // displays, shelving
+  // ===== concourse =====
+  p(-14.5,0,7,12,6.3,white,6);L(-14.5,-3);L(-14.5,3);                   // covered ends, skylight in the middle
+  solid(0,-6.6*K*s,22*K,2.2*K,3.6,white,3.25);for(let i=0;i<7;i++)solid(s*(-11*K-7+i),-6.6*K*s,1,2.2*K,.52*(i+1),wall2); // upper walkway + stairs
+  mesh(new THREE.BoxGeometry(22*K,1,.05),glassL,0,4.1,(-6.6+1.05)*K*s);mesh(new THREE.BoxGeometry(22*K,.06,.08),brass,0,4.6,(-6.6+1.05)*K*s);
+  for(const x of[-11,-5.5,0,5.5,11])p(x,-6.6,.4,.4,3.25,mid);
+  p(-9,2.8,2.6,2.6,2.6,mauve);p(-9,2.8,.3,.3,3.4,brass);               // closed kiosk (head-high cover)
+  p(-4.5,-3,3,1.2,1,plant);p(-13,3.8,2.4,.6,.55,wall2);p(-13,-3.6,1.2,1.2,1.1,teal); // planter, bench, info stand
+  p(-2.4,3.6,1.6,1.6,2.8,white);                                        // directory sign pillar
+  // ===== shop row =====
+  const types=[0,1,0,0,1];
+  for(let i=0;i<5;i++){const x0=-17+6.8*i,cx=x0+3.4;p(x0,-12,.5,8);
+    if(types[i]===0){p(cx-2.9,-8,1,.5);p(cx+2.9,-8,1,.5);p(cx,-8,4.8,.5,6,mid,2.4);   // open shop, shutter half down
+      p(cx,-14,4,1,1.1,teal);p(x0+.8,-12,.6,4.6,2,mid);p(cx+1.5,-10.6,1.4,1.4,1.2,white);
+      p(x0+1.4,-16,2.8,.5);p(x0+5.4,-16,2.8,.5)}                          // back door to service hall
+    else{p(cx,-8,6.8,.5,6,mid);p(cx,-16,6.8,.5)}}                         // shuttered shop
+  p(17,-12,.5,8);p(0,-12,34,8,6.3,white,6);for(const x of[-13.6,-6.8,0,6.8,13.6])L(x,-12,1.6);
+  // ===== service hall behind the shops =====
+  p(-13,-19.5,8,.5);p(0,-19.5,12,.5);p(13,-19.5,8,.5);p(0,-17.75,34,3.5,4,white,3.6);
+  p(-4,-17.9,1.4,1.4,1.2,mid);p(10,-18.2,.8,2,1.6,dark);
+  // ===== food court =====
+  p(0,-24.75,34,10.5,6.3,white,6);for(const x of[-12,-4,4,12])L(x,-24.75);
+  for(const x of[-12,-4,4,12]){p(x,-28.4,4,1,1.1,teal);p(x,-29.6,4,.8,2.6,wall2);p(x-2.25,-28.6,.5,2.8,2.6,mid)}
+  for(const [x,z] of[[-12,-23],[-6.5,-25],[-1,-22.5],[4.5,-24.5],[10,-22.5],[13.5,-25.5]])p(x,z,1.4,1.4,.8,white);
+  p(-8.5,-21.8,.6,.6,6,mid);p(7.5,-26.6,.6,.6,6,mid);p(1.5,-26.4,3.4,.5,2.6,mauve);     // pillars, partition
+  // ===== loading dock =====
+  p(-17.25,-14.5,.5,5);p(-17.25,-21.3,.5,2.6);p(-17.25,-28.4,.5,3.2);  // wall between dock and food court, two gaps
+  p(-24,-22,2,5,2.6,mid);p(-27.5,-27,1.6,1.6,1.2);p(-21,-27.5,1.6,1.6,2.4);p(-20.3,-16.5,1.6,2.6,1.6,dark);
+  p(-27,-17,3,.5,3.4);p(-23.5,-14,1.4,1.4,1.2,wall2);p(-28.5,-22.5,1.6,1.6,1.2)
 });
-WL(0,0,4,4,1.2,wall2);mesh(new THREE.BoxGeometry(3.6,.03,3.6),flat(0xc9ced3),0,1.215,0);
-// corridor ceilings (open skylight over the atrium)
-for(const s of[1,-1]){solid(0,s*13*K,36*K,6*K,6.3,white,6);solid(0,s*23*K,8*K,14*K,6.3,white,6);
-  for(const x of[-12,-4,4,12])mesh(new THREE.BoxGeometry(2.4,.05,.6),lightP,x*K,5.97,s*13*K)}
+MB(0,0,4,4,.9,teal);MB(0,0,1.1,1.1,2.4,white);                            // dry fountain + sculpture
+for(const x of[-6,0,6])LP(x,-12);
 const FLAGHOME=[new THREE.Vector3(-25*K,0,0),new THREE.Vector3(25*K,0,0)];
 const TSP=[[[-27.5,-5],[-27.5,5],[-28,0],[-22.5,-6],[-22.5,6],[-28,-3]],[[27.5,5],[27.5,-5],[28,0],[22.5,6],[22.5,-6],[28,3]]].map(t=>t.map(([x,z])=>[x*K,z*K]));
 const flag=mesh(new THREE.PlaneGeometry(1.4,.9,6,2),new THREE.MeshPhongMaterial({color:0xd8342c,side:THREE.DoubleSide,flatShading:true}),-29.6*K,4.6,-4*K);flag.rotation.y=Math.PI/2;flag.userData.dyn=true;
@@ -345,9 +344,6 @@ function mergeGeos(objs,isMesh){let nv=0,ni=0;for(const o of objs){nv+=o.geometr
 function mergeStatic(start){const G=new Map(),LG=new Map(),rm=[];const add=(M,o)=>{const k=o.material.uuid;(M.get(k)||M.set(k,{m:o.material,l:[]}).get(k)).l.push(o)};
   for(const o of scene.children.slice(start)){if(!o.isMesh||o.isInstancedMesh||o.userData.dyn||Array.isArray(o.material))continue;o.updateMatrixWorld(true);add(G,o);for(const c of o.children)if(c.isLineSegments)add(LG,c);rm.push(o)}
   for(const o of rm)scene.remove(o);for(const {m,l} of G.values())scene.add(new THREE.Mesh(mergeGeos(l,true),m));for(const {m,l} of LG.values())scene.add(new THREE.LineSegments(mergeGeos(l,false),m))}
-{let n=0;const spots=[];for(let t=0;t<5000&&n<62;t++){const x=R(-HX+3,HX-3),z=R(-HZ+3,HZ-3);if(Math.abs(x)>19*K&&Math.abs(z)<9*K)continue;if(Math.hypot(x,z)<5)continue;
-  if(!free(x,z,2.4)||spots.some(p=>Math.hypot(p[0]-x,p[1]-z)<4))continue;spots.push([x,z]);n++;const k=n%5;
-  if(k===4){Math.random()<.5?WL(x,z,3,.5,3,wall2):WL(x,z,.5,3,3,wall2)}else if(k===0)WL(x,z,1.6,1.6,1.2);else if(k===1)WL(x,z,2.4,.6,1.2,wall2);else if(k===2){WL(x,z,1.4,1.4,1.2);WL(x+1.4,z,1.4,1.4,2.4)}else WL(x,z,.7,.7,2.8,mid)}}
 // ---- bot navigation: floor grid + breadth-first paths ----
 const GN=Math.ceil(60*K),G0=-30*K,grid=new Uint8Array(GN*GN);
 for(let i=0;i<GN;i++)for(let j=0;j<GN;j++){const x=G0+i+.5,z=G0+j+.5;grid[i*GN+j]=free(x,z,.42)?0:1}
