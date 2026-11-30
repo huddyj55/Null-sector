@@ -2,9 +2,10 @@
 
 Browser FPS for PC and Meta Quest (WebXR). Play: open index.html from a hosted link.
 
-Current version: **v1.12.0**
+Current version: **v1.13.0**
 
 ## Changelog
+- **v1.13.0**: Indoors only (parking lot removed). Mall dressed up like a real mall, still untextured: glass shop fronts with frames and sign bands, roll-down shutters on closed shops, skylights with beams down the main halls, tiled floor borders, columns, hanging blade signs at every shop door, planters, benches with bins, kiosks, trees and directory boards, shelves with boards in the stores.
 - **v1.12.0**: More doors: up to 14 mall entrances, 11 closed shop blocks opened up as walk-in shops with 1-3 doors and shelving, extra doors on the big stores. Fights all over the map: 8v8, team deathmatch spawns anywhere safe on the map (not just the bases), bots roam the whole map, hunt enemies and run toward nearby gunfire.
 - **v1.11.0**: Controller support (Xbox / PlayStation / standard gamepads): play and menus. Works in browsers that support gamepads (PC, Xbox Edge, phones), touch controls on mobile.
 - **v1.10.0**: Outdoors: parking lot all round the mall with stall lines, parked cars, lamp posts, tree islands, cart corrals and sidewalks; mall entrances out to the lot (plus outside doors on the anchor stores). Roof only over the building.
