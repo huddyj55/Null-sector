@@ -2,9 +2,10 @@
 
 Browser FPS for PC and Meta Quest (WebXR). Play: open index.html from a hosted link.
 
-Current version: **v1.11.0**
+Current version: **v1.12.0**
 
 ## Changelog
+- **v1.12.0**: More doors: up to 14 mall entrances, 11 closed shop blocks opened up as walk-in shops with 1-3 doors and shelving, extra doors on the big stores. Fights all over the map: 8v8, team deathmatch spawns anywhere safe on the map (not just the bases), bots roam the whole map, hunt enemies and run toward nearby gunfire.
 - **v1.11.0**: Controller support (Xbox / PlayStation / standard gamepads): play and menus. Works in browsers that support gamepads (PC, Xbox Edge, phones), touch controls on mobile.
 - **v1.10.0**: Outdoors: parking lot all round the mall with stall lines, parked cars, lamp posts, tree islands, cart corrals and sidewalks; mall entrances out to the lot (plus outside doors on the anchor stores). Roof only over the building.
 - **v1.9.1**: Undid the v1.9.0 store fixtures / restrooms (back to the v1.8.0 mall and furniture), kept the team-only minimap. Fixed the sprint glitch: when stamina ran out, sprint flickered on and off every frame (FOV and gun jumping); now you get winded until stamina recovers, and sprint eases in and out.
