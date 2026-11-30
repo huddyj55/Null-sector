@@ -2,9 +2,10 @@
 
 Browser FPS for PC and Meta Quest (WebXR). Play: open index.html from a hosted link.
 
-Current version: **v1.14.0**
+Current version: **v1.15.0**
 
 ## Changelog
+- **v1.15.0**: Fortnite-style elimination popup: "ELIMINATED" + the player's name, weapon, distance and headshot, DOUBLE / TRIPLE / QUAD ELIMINATION for quick kills, with a sound; eliminations counter next to the score; death screen says "Eliminated by ___".
 - **v1.14.0**: Your soldier (with your equipped skin and gear, empty hands) now stands in the main menu and spins in the Armory so you can see changes as you equip them.
 - **v1.13.0**: Indoors only (parking lot removed). Mall dressed up like a real mall, still untextured: glass shop fronts with frames and sign bands, roll-down shutters on closed shops, skylights with beams down the main halls, tiled floor borders, columns, hanging blade signs at every shop door, planters, benches with bins, kiosks, trees and directory boards, shelves with boards in the stores.
 - **v1.12.0**: More doors: up to 14 mall entrances, 11 closed shop blocks opened up as walk-in shops with 1-3 doors and shelving, extra doors on the big stores. Fights all over the map: 8v8, team deathmatch spawns anywhere safe on the map (not just the bases), bots roam the whole map, hunt enemies and run toward nearby gunfire.

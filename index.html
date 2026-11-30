@@ -105,6 +105,16 @@ kbd{font:700 14px "Chakra Petch";border:1.5px solid rgba(29,34,40,.6);border-rad
 .cs input:focus-visible{outline:2px solid var(--bone)}
 .menu button .d{font:600 15px "Chakra Petch";opacity:.6;margin-left:10px;letter-spacing:0}
 button.small{font-size:24px}
+#elim{position:fixed;left:50%;bottom:21%;transform:translateX(-50%);text-align:center;pointer-events:none;opacity:0;z-index:30;white-space:nowrap;background:linear-gradient(90deg,rgba(20,24,30,0),rgba(20,24,30,.55) 20%,rgba(20,24,30,.55) 80%,rgba(20,24,30,0));padding:8px 70px 10px}
+#elim.show{animation:elimIn 2.8s ease-out forwards}
+@keyframes elimIn{0%{opacity:0;transform:translateX(-50%) scale(1.6)}8%{opacity:1;transform:translateX(-50%) scale(.94)}14%{transform:translateX(-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-14px)}}
+#elim .el-top{font:400 18px "Black Ops One",sans-serif;letter-spacing:.18em;color:#f3f4f5;text-shadow:0 2px 0 rgba(0,0,0,.45),0 0 12px rgba(0,0,0,.35)}
+#elim .el-name{font:600 44px/1 "Teko",sans-serif;letter-spacing:.04em;color:#fff;text-transform:uppercase;text-shadow:0 3px 0 rgba(0,0,0,.5),0 0 18px rgba(0,0,0,.35)}
+#elim .el-name i{font-style:normal;color:#ffd23f}
+#elim .el-info{font:600 15px "Chakra Petch",sans-serif;color:#eef0f2;text-shadow:0 1px 2px rgba(0,0,0,.7);margin-top:2px;letter-spacing:.06em;text-transform:uppercase}
+#elimc{position:fixed;top:46px;left:calc(50% + 105px);display:none;align-items:center;gap:6px;color:#1d2228;font:600 28px "Teko",sans-serif;pointer-events:none;z-index:20}
+#elimc svg{width:20px;height:20px}#elimc.on{display:flex}#elimc.pop b{animation:elimPop .4s ease-out}
+@keyframes elimPop{0%{transform:scale(1.8);color:#d8342c}100%{transform:scale(1)}}
 .padfocus{outline:3px solid #1d2228!important;outline-offset:3px;opacity:1!important}
 button.lnk{font:inherit;font-weight:700;padding:0;min-height:0;opacity:1;text-decoration:underline;letter-spacing:0}button.lnk:hover::before{content:none}
 #clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;width:min(760px,94vw);max-height:50vh;overflow:auto;padding:2px}
@@ -138,6 +148,8 @@ button.lnk{font:inherit;font-weight:700;padding:0;min-height:0;opacity:1;text-de
 <div class="hud" id="pus"></div>
 <div class="hud" id="mpbar" hidden></div>
 <div class="hud" id="feed"></div>
+<div id="elim"><div class="el-top" id="elTop">ELIMINATED</div><div class="el-name" id="elName"></div><div class="el-info" id="elInfo"></div></div>
+<div id="elimc"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 1v5M10 14v5M1 10h5M14 10h5" stroke="currentColor" stroke-width="2.2"/></svg><b id="elimn">0</b></div>
 <div class="ov mid" id="killed" hidden style="background:rgba(70,0,0,.22);pointer-events:none"><div class="big" id="kby" style="font-size:clamp(40px,7vw,72px);color:var(--bone)"></div><div class="sub" id="krsp" style="margin:0"></div></div>
 <div class="ov mid" id="board" hidden style="pointer-events:none"><div class="sub" id="btitle" style="margin:0 0 12px"></div><table class="bt"><thead><tr><th>Player</th><th>Kills</th><th>Deaths</th><th id="bcap">Caps</th></tr></thead><tbody id="brows"></tbody></table></div>
 <div class="hud" id="cross"><i></i><i></i><i></i><i></i></div>
@@ -218,7 +230,7 @@ scene.add(new THREE.HemisphereLight(0x8592b8,0x2a2622,0.7));
 const moon=new THREE.DirectionalLight(0xb8c8ff,0.45);moon.position.set(-20,40,-10);scene.add(moon);
 const lights=[[0,6,0,0xffb060,1.2,26],[-24,6,20,0xffd090,1,22],[22,6,-18,0xfff0c0,1.1,22]].map(([x,y,z,c,i,dd])=>{const l=new THREE.PointLight(c,i,dd);l.position.set(x,y,z);scene.add(l);return l});
 
-const VERSION='1.14.0';// bump on every update: 1.0.1 = fix, 1.1.0 = new feature
+const VERSION='1.15.0';// bump on every update: 1.0.1 = fix, 1.1.0 = new feature
 $('ver').textContent='VERSION '+VERSION;
 const flat=c=>new THREE.MeshLambertMaterial({color:c});
 const basic=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:o!=null,opacity:o??1});
@@ -1294,7 +1306,15 @@ function damageFighter(o,dmg,src,wname){if(o.dead)return;const st=src==='me'?myT
   if(o.hp<=0){o.dead=true;o.deaths++;o.respawn=4;o.deathT=0;o.hasFlag=false;o.av.g.visible=false;makeRag(o.av,o.team,ragImpulse(o.pos,src,dmg,wname),src==='me'&&lastHead);
     if(src==='me'){myKills++;onMyKill(o,wname);hitmark(true)}else if(src){src.kills++;addFeed(src,wname,o)}else addFeed(null,wname,o)}else if(src==='me')hitmark(false)}
 const meRef=()=>({name:myName,team:myTeam});
-function onMyKill(v,wname){streak++;addFeed(meRef(),wname,v,true);giveXP(lastHead?150:100,lastHead?'Headshot':'');if(!meleeHold&&W()&&(wname!=='Explosion'||['boom','rpg'].includes(W().def.id)))gunKill(W().def.id);lastHead=false;bixbyRoll(.004);if([3,5,8].includes(streak))giveXP(150,'Streak');
+let elimCount=0,elimTimer=null,elimShown=false;
+function showElim(v,wname){try{elimCount=myKills;$('elimn').textContent=myKills;const c=$('elimc');c.classList.add('on');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');
+  const e=$('elim');const nm=document.createElement('span');nm.textContent=(v&&v.name)||'Enemy';$('elName').textContent='';$('elName').append(nm);
+  $('elTop').textContent=streakQuick>1?(['','','DOUBLE','TRIPLE','QUAD'][streakQuick]||'MULTI')+' ELIMINATION':'ELIMINATED';
+  const dist=v&&v.pos?Math.round(Math.hypot(v.pos.x-P.pos.x,v.pos.z-P.pos.z)):0;
+  $('elInfo').textContent=[wname||'',dist?dist+' m':'',lastHeadShown?'Headshot':''].filter(Boolean).join('  ·  ');
+  e.classList.remove('show');void e.offsetWidth;e.classList.add('show');jingle([988,1319],'triangle',.05)}catch(err){}}
+let streakQuick=0,quickT=0,lastHeadShown=false;
+function onMyKill(v,wname){streak++;streakQuick=(performance.now()-quickT<4000)?streakQuick+1:1;quickT=performance.now();lastHeadShown=lastHead;setTimeout(()=>showElim(v,wname),0);addFeed(meRef(),wname,v,true);giveXP(lastHead?150:100,lastHead?'Headshot':'');if(!meleeHold&&W()&&(wname!=='Explosion'||['boom','rpg'].includes(W().def.id)))gunKill(W().def.id);lastHead=false;bixbyRoll(.004);if([3,5,8].includes(streak))giveXP(150,'Streak');
   if(streak===3){uavT=30;banner('UAV online','',1400);jingle([880,660,880],'square',.035)}
   if(streak===5){slots[1]={def:GUNS.rpg,mag:1,res:2,up:false};cur=1;meleeHold=false;reloadT=0;swapT=.35;showGun();banner('Havoc RPG','',1400)}
   if(streak===8){slots[0]={def:GUNS.ray,mag:GUNS.ray.mag,res:40,up:false};cur=0;meleeHold=false;reloadT=0;swapT=.35;showGun();banner('Lumen Ray','',1400)}}
@@ -1313,12 +1333,12 @@ function pvpDie(att){if(P.dead)return;
   myRag=makeRag(myAv,myTeam,ragImpulse(P.pos,att&&att.pos?att:null,45,''));myRag.life=99;myAv.g.visible=false;P.dead=true;deadT=4;myDeaths++;streak=0;uavT=0;deathSeq++;ads=false;firing=false;meleeT=0;myFlag=false;
   killedBy=att&&att.kind==='net'?att.id:null;killedByName=att&&att.name?att.name:'yourself';
   if(att&&att.kind==='bot'){att.kills++;addFeed(att,att.w.name,meRef())}else addFeed(att&&att.kind==='net'?att:null,'',meRef());
-  $('killed').hidden=false;$('kby').textContent='Killed by '+killedByName;osc({f1:200,f2:50,dur:1,type:'sawtooth',v:.12});noise({dur:.6,type:'lowpass',f:500,v:.4})}
+  $('killed').hidden=false;$('kby').textContent='Eliminated by '+killedByName;osc({f1:200,f2:50,dur:1,type:'sawtooth',v:.12});noise({dur:.6,type:'lowpass',f:500,v:.4})}
 function respawnMe(){setTimeout(()=>{if(vrOn)vrRespawn(P.pos.x,P.pos.z)},0);if(myRag){myRag.life=6;myRag=null}P.dead=false;$('killed').hidden=true;const s=teamSpawn(myTeam);P.pos.set(s[0],0,s[1]);P.vy=0;P.hp=P.max=100;P.hurtT=9;P.yaw=myTeam?Math.PI/2:-Math.PI/2;P.pitch=0;giveLoadout()}
 function giveLoadout(){slots=[];cur=0;meleeId='knife';meleeHold=false;giveGun(cls.p);giveGun(cls.s);cur=0;showGun();grenades=1}
 function clearVersus(){for(const r of rags)killRag(r);rags.length=0;myRag=null;for(const f of fighters)scene.remove(f.av.g);fighters=[];nets.clear();feed=[];renderFeed();$('killed').hidden=true;P.dead=false;myFlag=false;for(const fl of flags)returnFlag(fl)}
 function resetVersus(){enemies.forEach(e=>scene.remove(e.g));enemies.length=0;drops.forEach(o=>scene.remove(o.g));drops.length=0;projs.forEach(n=>scene.remove(n.m));projs.length=0;
-  clearVersus();perks={};renderPerks();dblT=instaT=saleT=0;myKills=myDeaths=myCaps=streak=0;uavT=0;matchT=600;matchOver=0;toSpawn=0;
+  clearVersus();perks={};renderPerks();dblT=instaT=saleT=0;myKills=myDeaths=myCaps=streak=0;try{$('elimn').textContent=0}catch(e){}uavT=0;matchT=600;matchOver=0;toSpawn=0;
   for(const fl of flags)fl.g.visible=game==='ctf';
   if(mode==='bots'){myTeam=0;const al=BOTNAMES[0].slice(0,7),en=BOTNAMES[1];al.forEach((n,i)=>fighters.push(makeBot(0,n,i<4?'attack':'defend')));en.forEach((n,i)=>fighters.push(makeBot(1,n,i<4?'attack':'defend')))}
   respawnMe()}
@@ -1751,6 +1771,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;padTick(dt);
   if(state==='play')step(dt);
   else if(state==='menu'){t+=dt;if(armoryOpen)armoryFrame(dt);else showroomCam(dt,false)}
   if(state!=='menu'&&previewAv&&previewAv.g.visible)previewAv.g.visible=false;
+  {const on=(state==='play'||state==='paused')&&mode!=='zm';if(on!==elimShown){elimShown=on;$('elimc').classList.toggle('on',on)}}
   if(!vrOn){perfT+=dt;perfN++;if(perfT>2.5){const fps=perfN/perfT;perfT=perfN=0;if(fps<48&&quality>.55){quality=Math.max(.55,quality-.15);renderer.setPixelRatio(quality);resize()}}}
   fx(dt);updateCulling();renderer.clear();renderer.render(scene,camera);if(!vrOn&&(state!=='menu'&&!P.dead||armoryOpen&&armTab==='wr')){renderer.clearDepth();renderer.render(gunScene,vmCam)}}
 renderer.setAnimationLoop(loop);
