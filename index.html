@@ -84,16 +84,19 @@ kbd{font:700 14px "Chakra Petch";border:1.5px solid rgba(29,34,40,.6);border-rad
 .stat{font-size:20px;font-weight:600;opacity:.8;margin-bottom:22px}
 #tc{position:fixed;inset:0;pointer-events:none;display:none}
 .tb{position:absolute;pointer-events:auto;border-radius:50%;background:rgba(10,12,16,.35);border:1.5px solid rgba(236,230,214,.45);display:grid;place-items:center;font:600 16px "Chakra Petch"}
-#joy{left:22px;bottom:150px;width:130px;height:130px}
+#joy{left:26px;bottom:34px;width:130px;height:130px}
 #knob{width:54px;height:54px;border-radius:50%;background:rgba(236,230,214,.55)}
-#fireB{right:22px;bottom:150px;width:90px;height:90px;background:rgba(163,20,28,.4)}
-#adsB{right:124px;bottom:200px;width:58px;height:58px}
-#jumpB{right:124px;bottom:130px;width:58px;height:58px}
-#relB{right:34px;bottom:256px;width:54px;height:54px}
-#swapB{right:100px;bottom:270px;width:50px;height:50px}
+#fireB{right:26px;bottom:110px;width:124px;height:124px;background:rgba(163,20,28,.28)}
+#fknob{width:62px;height:62px;border-radius:50%;background:rgba(216,52,44,.6);display:grid;place-items:center;font:600 15px "Chakra Petch";color:#fff;pointer-events:none}
+#adsB{right:168px;bottom:200px;width:58px;height:58px}
+#jumpB{right:168px;bottom:120px;width:58px;height:58px}
+#relB{right:40px;bottom:256px;width:54px;height:54px}
+#swapB{right:108px;bottom:272px;width:50px;height:50px}
 #useB{left:50%;bottom:33%;width:72px;height:42px;margin-left:-36px;border-radius:6px;display:none}
-#nadeB{right:166px;bottom:268px;width:50px;height:50px}
-#knifeB{right:190px;bottom:180px;width:50px;height:50px}
+#nadeB{right:176px;bottom:276px;width:50px;height:50px}
+#knifeB{right:240px;bottom:160px;width:50px;height:50px}
+@media (pointer:coarse){#br{right:auto!important;left:50%!important;bottom:auto!important;top:58px!important;transform:translateX(-50%) scale(.72);transform-origin:top center;text-align:center}#br .hpb{margin:0 auto 6px!important}}
+@media (max-height:460px){#joy{bottom:18px}#fireB{bottom:56px}#adsB{bottom:146px}#jumpB{bottom:62px}#relB{bottom:190px}#swapB{bottom:196px}#nadeB{bottom:196px}#knifeB{bottom:118px}}
 #mpbar{top:14px;left:50%;transform:translateX(-50%);font:400 25px/1 "Teko",sans-serif;display:flex;gap:20px;white-space:nowrap}
 #mpbar span{opacity:.95}#mpbar .fl{font:600 16px "Chakra Petch";opacity:.8;align-self:center}#mpbar b{color:#e6d38a;font-weight:400}
 #feed{top:14px;right:18px;text-align:right;font-weight:600;font-size:17px;display:flex;flex-direction:column;gap:2px;max-width:46vw}
@@ -162,7 +165,7 @@ button.lnk{font:inherit;font-weight:700;padding:0;min-height:0;opacity:1;text-de
 <div id="vig"></div>
 <div id="film"></div>
 <div id="grain"></div>
-<div id="tc"><div class="tb" id="joy"><div id="knob"></div></div><div class="tb" id="fireB">Fire</div><div class="tb" id="adsB">Aim</div><div class="tb" id="jumpB">Jump</div>
+<div id="tc"><div class="tb" id="joy"><div id="knob"></div></div><div class="tb" id="fireB"><div id="fknob">Fire</div></div><div class="tb" id="adsB">Aim</div><div class="tb" id="jumpB">Jump</div>
 <div class="tb" id="relB">Reload</div><div class="tb" id="swapB">Swap</div><div class="tb" id="nadeB">Nade</div><div class="tb" id="knifeB">Knife</div><div class="tb" id="useB">Use</div></div>
 
 <div class="ov" id="menu">
@@ -230,7 +233,7 @@ scene.add(new THREE.HemisphereLight(0x8592b8,0x2a2622,0.7));
 const moon=new THREE.DirectionalLight(0xb8c8ff,0.45);moon.position.set(-20,40,-10);scene.add(moon);
 const lights=[[0,6,0,0xffb060,1.2,26],[-24,6,20,0xffd090,1,22],[22,6,-18,0xfff0c0,1.1,22]].map(([x,y,z,c,i,dd])=>{const l=new THREE.PointLight(c,i,dd);l.position.set(x,y,z);scene.add(l);return l});
 
-const VERSION='1.15.0';// bump on every update: 1.0.1 = fix, 1.1.0 = new feature
+const VERSION='1.16.0';// bump on every update: 1.0.1 = fix, 1.1.0 = new feature
 $('ver').textContent='VERSION '+VERSION;
 const flat=c=>new THREE.MeshLambertMaterial({color:c});
 const basic=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:o!=null,opacity:o??1});
@@ -852,18 +855,20 @@ canvas.addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('mousedown',e=>{if(state!=='play'||touch)return;if(!locked)lock();if(e.button===2){ads=true;adsSnap=.22}else{firing=true;dragging=true}});
 addEventListener('mouseup',e=>{if(e.button===2)ads=false;else{firing=false;needRelease=false;dragging=false}});
 addEventListener('mousemove',e=>{if(state==='play'&&!touch&&(locked||dragging))look(e.movementX,e.movementY,.0022)});
-const joy={id:null,x:0,y:0,cx:0,cy:0},lk={id:null,x:0,y:0};
+const joy={id:null,x:0,y:0,cx:0,cy:0},lk={id:null,x:0,y:0},fst={id:null,x:0,y:0,cx:0,cy:0};
 if(touch){$('tc').style.display='block';
   const tb=(id,down,up)=>{$(id).addEventListener('touchstart',e=>{down(e);e.preventDefault()},{passive:false});if(up)$(id).addEventListener('touchend',up)};
   tb('joy',e=>{const tt=e.changedTouches[0],r=$('joy').getBoundingClientRect();joy.id=tt.identifier;joy.cx=r.left+r.width/2;joy.cy=r.top+r.height/2});
-  tb('fireB',()=>firing=true,()=>{firing=false;needRelease=false});tb('adsB',()=>{ads=!ads;if(ads)adsSnap=.22});tb('jumpB',()=>keys.Space=true,()=>keys.Space=false);
+  tb('fireB',e=>{const tt=e.changedTouches[0],r=$('fireB').getBoundingClientRect();fst.id=tt.identifier;fst.cx=r.left+r.width/2;fst.cy=r.top+r.height/2;fst.x=tt.clientX;fst.y=tt.clientY;firing=true});tb('adsB',()=>{ads=!ads;if(ads)adsSnap=.22});tb('jumpB',()=>keys.Space=true,()=>keys.Space=false);
   tb('relB',()=>startReload());tb('swapB',()=>cycle(1));tb('nadeB',()=>throwNade());tb('knifeB',()=>melee());tb('useB',()=>use());
   canvas.addEventListener('touchstart',e=>{for(const tt of e.changedTouches)if(lk.id===null){lk.id=tt.identifier;lk.x=tt.clientX;lk.y=tt.clientY}},{passive:true});
   addEventListener('touchmove',e=>{for(const tt of e.changedTouches){
     if(tt.identifier===joy.id){let dx=tt.clientX-joy.cx,dy=tt.clientY-joy.cy;const l=Math.hypot(dx,dy),m=50;if(l>m){dx*=m/l;dy*=m/l}joy.x=dx/m;joy.y=dy/m;$('knob').style.transform=`translate(${dx}px,${dy}px)`}
-    if(tt.identifier===lk.id){look(tt.clientX-lk.x,tt.clientY-lk.y,.005);lk.x=tt.clientX;lk.y=tt.clientY}}},{passive:true});
-  addEventListener('touchend',e=>{for(const tt of e.changedTouches){if(tt.identifier===joy.id){joy.id=null;joy.x=joy.y=0;$('knob').style.transform=''}if(tt.identifier===lk.id)lk.id=null}});
-  $('keys').innerHTML='<kbd>Left pad</kbd><span>Move (push fully to sprint)</span><kbd>Drag</kbd><span>Look</span><kbd>Fire / Aim</kbd><span>Shoot · toggle sights</span><kbd>Use</kbd><span>Appears at buy spots</span><kbd>Nade / Knife</kbd><span>Grenade · melee</span>';
+    if(tt.identifier===lk.id){look(tt.clientX-lk.x,tt.clientY-lk.y,.005);lk.x=tt.clientX;lk.y=tt.clientY}
+    if(tt.identifier===fst.id){look(tt.clientX-fst.x,tt.clientY-fst.y,.0045);fst.x=tt.clientX;fst.y=tt.clientY;let dx=tt.clientX-fst.cx,dy=tt.clientY-fst.cy;const l=Math.hypot(dx,dy),m=40;if(l>m){dx*=m/l;dy*=m/l}$('fknob').style.transform=`translate(${dx}px,${dy}px)`}}},{passive:true});
+  addEventListener('touchend',e=>{for(const tt of e.changedTouches){if(tt.identifier===joy.id){joy.id=null;joy.x=joy.y=0;$('knob').style.transform=''}if(tt.identifier===lk.id)lk.id=null;if(tt.identifier===fst.id){fst.id=null;firing=false;needRelease=false;$('fknob').style.transform=''}}});
+  addEventListener('touchcancel',e=>{for(const tt of e.changedTouches){if(tt.identifier===joy.id){joy.id=null;joy.x=joy.y=0;$('knob').style.transform=''}if(tt.identifier===lk.id)lk.id=null;if(tt.identifier===fst.id){fst.id=null;firing=false;$('fknob').style.transform=''}}});
+  $('keys').innerHTML='<kbd>Left pad</kbd><span>Move (push fully to sprint)</span><kbd>Drag</kbd><span>Look</span><kbd>Fire stick</kbd><span>Hold to shoot, drag it to aim while shooting</span><kbd>Aim</kbd><span>Toggle sights</span><kbd>Use</kbd><span>Appears at buy spots</span><kbd>Nade / Knife</kbd><span>Grenade · melee</span>';
 }
 
 // ---- combat ----

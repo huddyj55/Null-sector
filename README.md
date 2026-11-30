@@ -2,9 +2,10 @@
 
 Browser FPS for PC and Meta Quest (WebXR). Play: open index.html from a hosted link.
 
-Current version: **v1.15.0**
+Current version: **v1.16.0**
 
 ## Changelog
+- **v1.16.0**: Mobile: the Fire button is now a joystick, hold it to shoot and drag it to aim at the same time. Move stick moved lower, buttons rearranged to fit short landscape screens, ammo/health moved to the top on phones so the fire stick does not cover it.
 - **v1.15.0**: Fortnite-style elimination popup: "ELIMINATED" + the player's name, weapon, distance and headshot, DOUBLE / TRIPLE / QUAD ELIMINATION for quick kills, with a sound; eliminations counter next to the score; death screen says "Eliminated by ___".
 - **v1.14.0**: Your soldier (with your equipped skin and gear, empty hands) now stands in the main menu and spins in the Armory so you can see changes as you equip them.
 - **v1.13.0**: Indoors only (parking lot removed). Mall dressed up like a real mall, still untextured: glass shop fronts with frames and sign bands, roll-down shutters on closed shops, skylights with beams down the main halls, tiled floor borders, columns, hanging blade signs at every shop door, planters, benches with bins, kiosks, trees and directory boards, shelves with boards in the stores.
