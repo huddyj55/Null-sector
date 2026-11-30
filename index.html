@@ -218,7 +218,7 @@ scene.add(new THREE.HemisphereLight(0x8592b8,0x2a2622,0.7));
 const moon=new THREE.DirectionalLight(0xb8c8ff,0.45);moon.position.set(-20,40,-10);scene.add(moon);
 const lights=[[0,6,0,0xffb060,1.2,26],[-24,6,20,0xffd090,1,22],[22,6,-18,0xfff0c0,1.1,22]].map(([x,y,z,c,i,dd])=>{const l=new THREE.PointLight(c,i,dd);l.position.set(x,y,z);scene.add(l);return l});
 
-const VERSION='1.13.0';// bump on every update: 1.0.1 = fix, 1.1.0 = new feature
+const VERSION='1.14.0';// bump on every update: 1.0.1 = fix, 1.1.0 = new feature
 $('ver').textContent='VERSION '+VERSION;
 const flat=c=>new THREE.MeshLambertMaterial({color:c});
 const basic=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:o!=null,opacity:o??1});
@@ -1030,7 +1030,18 @@ let armTab='sk',armGun='ak',armoryOpen=false,previewAv=null;
 const lookOf=()=>({sk:prof.eq.sk,hd:prof.eq.hd,fc:prof.eq.fc,bk:prof.eq.bk});
 function renderLevel(){const L=levelOf(prof.xp);const t=`Level ${L.l} · ${L.into} / ${L.need} XP`;if($('lvl'))$('lvl').textContent=t;if($('lvlbar'))$('lvlbar').textContent=t;
   if($('lvlfill'))$('lvlfill').style.width=(L.into/L.need*100).toFixed(1)+'%'}
-function rebuildPreview(){if(previewAv)scene.remove(previewAv.g);previewAv=buildSoldier(0,lookOf());previewAv.g.position.set(0,1.2,0);previewAv.gunG.visible=true;previewAv.g.visible=armoryOpen}
+// ---- character showroom: your soldier stands on the Red base pad in the menu and the armory, hands empty ----
+let SHOW=null;
+function showSpot(){if(SHOW)return SHOW;const f=FLAGHOME[0];let best=[1,0],bd=-1;
+  for(let k=0;k<16;k++){const a=k/16*Math.PI*2,dx=Math.cos(a),dz=Math.sin(a);let d=0;for(;d<7;d+=.5)if(groundAt(f.x+dx*d,f.z+dz*d,.5,0)>.05)break;if(d>bd){bd=d;best=[dx,dz]}}
+  return SHOW={x:f.x,z:f.z,dx:best[0],dz:best[1],dist:Math.min(4.4,bd-.6)}}
+function emptyHands(av){av.gunG.visible=false;av.aim.visible=false;const suit=av.up.children[0].material,glove=flat(0x22252a);
+  for(const s of[-1,1]){const arm=new THREE.Group();arm.position.set(s*.36,.6,0);arm.rotation.z=s*.12;av.up.add(arm);mesh(new THREE.BoxGeometry(.13,.58,.14),suit,0,-.29,0,arm);mesh(new THREE.BoxGeometry(.12,.12,.12),glove,0,-.62,0,arm);(av.arms=av.arms||[]).push(arm)}}
+function rebuildPreview(){if(previewAv)scene.remove(previewAv.g);previewAv=buildSoldier(myTeam||0,lookOf());emptyHands(previewAv);const S=showSpot();previewAv.g.position.set(S.x,0,S.z);previewAv.g.rotation.y=Math.atan2(S.dx,S.dz);previewAv.g.visible=state==='menu'}
+function showroomCam(dt,spin){if(!previewAv)rebuildPreview();const S=showSpot(),av=previewAv;av.g.visible=true;const face=Math.atan2(S.dx,S.dz);
+  if(spin)av.g.rotation.y+=dt*.6;else av.g.rotation.y=face+Math.sin(t*.6)*.35;
+  const tt=performance.now()/1000;if(av.arms)av.arms.forEach((a,i)=>a.rotation.x=Math.sin(tt*1.4+i*3)*.05);av.up.rotation.x=Math.sin(tt*1.1)*.015;av.head.rotation.y=Math.sin(tt*.5)*.25;
+  const d=Math.min(3.3,S.dist),o=spin?1.75:1.15,rx=S.dz,rz=-S.dx;camera.position.set(S.x+S.dx*d,1.45,S.z+S.dz*d);camera.lookAt(S.x-rx*o,1.05,S.z-rz*o)}
 function renderArmory(){const el=$('aitems');el.textContent='';$('agun').hidden=armTab!=='wr';
   for(const b of document.querySelectorAll('#atabs button'))b.classList.toggle('on',b.dataset.t===armTab);
   if(armTab==='wr'){const g=$('agun');g.textContent='';for(const id in GUNS){if(['sidearm','revolver','smg','burst','carbine','ak','breacher','longshot','lmg','sweeper','boom','rpg'].indexOf(id)<0)continue;
@@ -1045,8 +1056,8 @@ function renderArmory(){const el=$('aitems');el.textContent='';$('agun').hidden=
   showArmGun()}
 function showArmGun(){for(const id in GUNS)GUNS[id].g.visible=false;if(armoryOpen&&armTab==='wr'){GUNS[armGun].g.visible=true;applyWrap(armGun)}}
 function openArmory(){armoryOpen=true;$('menu').hidden=true;$('armory').hidden=false;rebuildPreview();renderLevel();renderArmory()}
-function closeArmory(){armoryOpen=false;$('armory').hidden=true;$('menu').hidden=false;if(previewAv)previewAv.g.visible=false;for(const id in GUNS)GUNS[id].g.visible=false;anchor.rotation.set(0,0,0)}
-function armoryFrame(dt){if(!armoryOpen)return;if(previewAv){previewAv.g.rotation.y+=dt*.6;previewAv.g.visible=true}camera.position.set(-.2,2.5,4.6);camera.lookAt(-1.5,2.1,0);
+function closeArmory(){armoryOpen=false;$('armory').hidden=true;$('menu').hidden=false;for(const id in GUNS)GUNS[id].g.visible=false;anchor.rotation.set(0,0,0)}
+function armoryFrame(dt){if(!armoryOpen)return;showroomCam(dt,true);
   if(armTab==='wr'){anchor.position.set(.18,-.02,-.8);anchor.rotation.set(.15,performance.now()/1600,0)}}
 
 // ---- Bixby: very rare pixel skin made from Kenji's dog ----
@@ -1738,7 +1749,8 @@ function fx(dt){
 }
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;padTick(dt);
   if(state==='play')step(dt);
-  else if(state==='menu'){t+=dt;if(armoryOpen)armoryFrame(dt);else{camera.position.set(Math.sin(t*.08)*24,8,Math.cos(t*.08)*24);camera.lookAt(0,2,0)}}
+  else if(state==='menu'){t+=dt;if(armoryOpen)armoryFrame(dt);else showroomCam(dt,false)}
+  if(state!=='menu'&&previewAv&&previewAv.g.visible)previewAv.g.visible=false;
   if(!vrOn){perfT+=dt;perfN++;if(perfT>2.5){const fps=perfN/perfT;perfT=perfN=0;if(fps<48&&quality>.55){quality=Math.max(.55,quality-.15);renderer.setPixelRatio(quality);resize()}}}
   fx(dt);updateCulling();renderer.clear();renderer.render(scene,camera);if(!vrOn&&(state!=='menu'&&!P.dead||armoryOpen&&armTab==='wr')){renderer.clearDepth();renderer.render(gunScene,vmCam)}}
 renderer.setAnimationLoop(loop);
