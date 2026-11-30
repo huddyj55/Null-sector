@@ -2,9 +2,10 @@
 
 Browser FPS for PC and Meta Quest (WebXR). Play: open index.html from a hosted link.
 
-Current version: **v1.4.0**
+Current version: **v1.5.0**
 
 ## Changelog
+- **v1.5.0**: New map: Atrium Mall. Two floors of shops around a big open atrium, four escalator stairs, glass railings, round centre stage and trees. Red base in the west end store, Blue in the east. Still untextured white.
 - **v1.4.0**: Mall back to the untextured white Time Shooter look, halls widened (main concourse 10 m), shop doors placed automatically, aim-down-sight fixed on the KR-9, AR-4, Hammer LMG and Havoc RPG.
 - **v1.3.0**: Map rebuilt from the Northpark Mall directory: L-shaped concourse, colour-coded store rows, food court, east wing and play area. Red spawns in TJ Maxx, Blue in Dunham's Sports.
 - **v1.2.0**: New map: Old Mall (department store bases, shop rows with shutters, upper walkway, food courts, service halls, loading docks). Lighter rendering (shorter draw distance, closer fog).
