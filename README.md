@@ -2,9 +2,11 @@
 
 Browser FPS for PC and Meta Quest (WebXR). Play: open index.html from a hosted link.
 
-Current version: **v1.17.0**
+Current version: **v1.19.0**
 
 ## Changelog
+- **v1.19.0**: Better animations. Soldiers now have knee joints: walking and running bend the knees, the hips bob and the torso twists with each stride, crouching bends the legs instead of squashing them, the gun kicks back when they fire, and idle soldiers breathe. First person: the gun dips when you land a jump, rolls when you strafe, flips on weapon swap, and reloads drop the mag out and slap a new one in.
+- **v1.18.0**: Breakable glass: shop windows shatter when shot or hit by explosions and you can walk or shoot through the gap. Vest patches (11 designs, unlocked on the Reward Road) shown on the chest and shoulder. Bixby is now the Legendary reward at the end of the Reward Road (level 30), with a Bixby patch at level 28.
 - **v1.17.0**: Reward Road (Brawl Stars style): level rewards wait on a scrolling road and you claim each one, with a reward pop-up; titles to earn and equip. New main menu: player card with level badge, title and XP bar, chunky buttons, red badge for unclaimed rewards. New soldier model (knee pads, plate carrier with pouches, belt, shoulder pads, two-part arms, helmet with ear cups and goggles). All gear remodelled in more detail, with 3D portraits of every item in the Armory and on the Reward Road.
 - **v1.16.0**: Mobile: the Fire button is now a joystick, hold it to shoot and drag it to aim at the same time. Move stick moved lower, buttons rearranged to fit short landscape screens, ammo/health moved to the top on phones so the fire stick does not cover it.
 - **v1.15.0**: Fortnite-style elimination popup: "ELIMINATED" + the player's name, weapon, distance and headshot, DOUBLE / TRIPLE / QUAD ELIMINATION for quick kills, with a sound; eliminations counter next to the score; death screen says "Eliminated by ___".
