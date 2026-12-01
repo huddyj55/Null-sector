@@ -2,9 +2,10 @@
 
 Browser FPS for PC and Meta Quest (WebXR). Play: open index.html from a hosted link.
 
-Current version: **v1.16.0**
+Current version: **v1.17.0**
 
 ## Changelog
+- **v1.17.0**: Reward Road (Brawl Stars style): level rewards wait on a scrolling road and you claim each one, with a reward pop-up; titles to earn and equip. New main menu: player card with level badge, title and XP bar, chunky buttons, red badge for unclaimed rewards. New soldier model (knee pads, plate carrier with pouches, belt, shoulder pads, two-part arms, helmet with ear cups and goggles). All gear remodelled in more detail, with 3D portraits of every item in the Armory and on the Reward Road.
 - **v1.16.0**: Mobile: the Fire button is now a joystick, hold it to shoot and drag it to aim at the same time. Move stick moved lower, buttons rearranged to fit short landscape screens, ammo/health moved to the top on phones so the fire stick does not cover it.
 - **v1.15.0**: Fortnite-style elimination popup: "ELIMINATED" + the player's name, weapon, distance and headshot, DOUBLE / TRIPLE / QUAD ELIMINATION for quick kills, with a sound; eliminations counter next to the score; death screen says "Eliminated by ___".
 - **v1.14.0**: Your soldier (with your equipped skin and gear, empty hands) now stands in the main menu and spins in the Armory so you can see changes as you equip them.
