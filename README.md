@@ -2,9 +2,10 @@
 
 Browser FPS for PC and Meta Quest (WebXR). Play: open index.html from a hosted link.
 
-Current version: **v1.19.0**
+Current version: **v1.20.0**
 
 ## Changelog
+- **v1.20.0**: One **Play** button: you join anyone playing the same mode and map, otherwise you play bots until someone shows up (and go back to bots if everyone leaves). **Play with friends**: create a private match code (or share the link), pick Auto / Red / Blue to play together or against each other. New map: the **Harbour** from Mervin Mayhem (container yards, crane, train, tank, warehouse and ship), in the white Null Sector style. Pick the map on the mode screen. Extra low-end fallback: on slow PCs the draw distance and edge lines drop automatically.
 - **v1.19.0**: Better animations. Soldiers now have knee joints: walking and running bend the knees, the hips bob and the torso twists with each stride, crouching bends the legs instead of squashing them, the gun kicks back when they fire, and idle soldiers breathe. First person: the gun dips when you land a jump, rolls when you strafe, flips on weapon swap, and reloads drop the mag out and slap a new one in.
 - **v1.18.0**: Breakable glass: shop windows shatter when shot or hit by explosions and you can walk or shoot through the gap. Vest patches (11 designs, unlocked on the Reward Road) shown on the chest and shoulder. Bixby is now the Legendary reward at the end of the Reward Road (level 30), with a Bixby patch at level 28.
 - **v1.17.0**: Reward Road (Brawl Stars style): level rewards wait on a scrolling road and you claim each one, with a reward pop-up; titles to earn and equip. New main menu: player card with level badge, title and XP bar, chunky buttons, red badge for unclaimed rewards. New soldier model (knee pads, plate carrier with pouches, belt, shoulder pads, two-part arms, helmet with ear cups and goggles). All gear remodelled in more detail, with 3D portraits of every item in the Armory and on the Reward Road.
